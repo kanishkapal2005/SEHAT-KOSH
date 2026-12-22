@@ -1,0 +1,2421 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SehatKosh (सेहत कोष) - Accessible Health & Telemedicine Platform</title>
+  
+  <!-- PWA Manifest & Meta -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#059669">
+  <meta name="description" content="SehatKosh - Accessible digital healthcare with Multilingual Voice Assistance, Zakham Scan AI, Report Scan AI, ABHA ID, and Mobile Medical Van IVR.">
+  
+  <!-- Google Fonts: Poppins, Noto Sans Devanagari, Noto Sans Gurmukhi, Noto Sans Tamil -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Noto+Sans+Gurmukhi:wght@400;600;700;800&family=Noto+Sans+Tamil:wght@400;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            sehat: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              200: '#a7f3d0',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+              800: '#065f46',
+              900: '#064e3b',
+            }
+          },
+          fontFamily: {
+            sans: ['Poppins', 'Noto Sans Devanagari', 'Noto Sans Gurmukhi', 'Noto Sans Tamil', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-emerald-200 selection:text-emerald-900 min-h-screen flex flex-col">
+
+  <!-- ======================================================================
+       ACCESSIBILITY & TOP ASSISTANCE BAR
+       ====================================================================== -->
+  <div class="bg-slate-900 text-white text-xs sm:text-sm py-2 px-4 border-b border-slate-800">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      
+      <!-- Emergency Helpline & NHM -->
+      <div class="flex items-center gap-3">
+        <a href="tel:108" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs transition" data-i18n="emergency_sos">
+          🚨 Emergency (SOS): 108 / 104
+        </a>
+        <span class="hidden md:inline-block text-slate-400" data-i18n="nhm_supported">
+          | National Health Mission (NHM) Supported
+        </span>
+      </div>
+
+      <!-- Quick Accessibility & Language Controls -->
+      <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
+        
+        <!-- MULTILINGUAL LANGUAGE SELECTOR (36+ Indian Scheduled, Regional Dialects & Global) -->
+        <div class="flex items-center bg-slate-800 rounded-full px-2 py-0.5 border border-slate-700">
+          <span class="text-xs text-slate-400 mr-1.5">🌐</span>
+          <select 
+            id="language-selector" 
+            onchange="switchLanguage(this.value)" 
+            class="bg-transparent text-white font-bold text-xs outline-none cursor-pointer py-1 pr-1 max-w-[140px] sm:max-w-none"
+          >
+            <optgroup label="Default & Major">
+              <option value="en" selected class="bg-slate-900 text-white">🇬🇧 English (Default)</option>
+              <option value="hi" class="bg-slate-900 text-white">🇮🇳 हिंदी (Normal Hindi)</option>
+              <option value="pa" class="bg-slate-900 text-white">🇮🇳 ਪੰਜਾਬੀ (Punjabi)</option>
+              <option value="ta" class="bg-slate-900 text-white">🇮🇳 தமிழ் (Tamil)</option>
+            </optgroup>
+            <optgroup label="Scheduled Indian Languages">
+              <option value="te" class="bg-slate-900 text-white">🇮🇳 తెలుగు (Telugu)</option>
+              <option value="bn" class="bg-slate-900 text-white">🇮🇳 বাংলা (Bengali)</option>
+              <option value="mr" class="bg-slate-900 text-white">🇮🇳 मराठी (Marathi)</option>
+              <option value="gu" class="bg-slate-900 text-white">🇮🇳 ગુજરાતી (Gujarati)</option>
+              <option value="kn" class="bg-slate-900 text-white">🇮🇳 ಕನ್ನಡ (Kannada)</option>
+              <option value="ml" class="bg-slate-900 text-white">🇮🇳 മലയാളം (Malayalam)</option>
+              <option value="or" class="bg-slate-900 text-white">🇮🇳 ଓଡ଼ିଆ (Odia)</option>
+              <option value="as" class="bg-slate-900 text-white">🇮🇳 অসমীয়া (Assamese)</option>
+              <option value="ur" class="bg-slate-900 text-white">🇮🇳 اردو (Urdu)</option>
+              <option value="mai" class="bg-slate-900 text-white">🇮🇳 मैथिली (Maithili)</option>
+              <option value="sat" class="bg-slate-900 text-white">🇮🇳 ᱥᱟᱱᱛᱟᱲᱤ (Santali)</option>
+              <option value="ks" class="bg-slate-900 text-white">🇮🇳 کٲشُر (Kashmiri)</option>
+              <option value="ne" class="bg-slate-900 text-white">🇮🇳 नेपाली (Nepali)</option>
+              <option value="kok" class="bg-slate-900 text-white">🇮🇳 कोंकणी (Konkani)</option>
+              <option value="sd" class="bg-slate-900 text-white">🇮🇳 سنڌي (Sindhi)</option>
+              <option value="doi" class="bg-slate-900 text-white">🇮🇳 डोगरी (Dogri)</option>
+              <option value="mni" class="bg-slate-900 text-white">🇮🇳 মৈতৈলোন্ (Manipuri)</option>
+              <option value="brx" class="bg-slate-900 text-white">🇮🇳 बर’ (Bodo)</option>
+              <option value="sa" class="bg-slate-900 text-white">🇮🇳 संस्कृतम् (Sanskrit)</option>
+            </optgroup>
+            <optgroup label="Regional Dialects">
+              <option value="bho" class="bg-slate-900 text-white">🇮🇳 भोजपुरी (Bhojpuri)</option>
+              <option value="raj" class="bg-slate-900 text-white">🇮🇳 राजस्थानी (Rajasthani)</option>
+              <option value="bgc" class="bg-slate-900 text-white">🇮🇳 हरियाणवी (Haryanvi)</option>
+              <option value="hne" class="bg-slate-900 text-white">🇮🇳 छत्तीसगढ़ी (Chhattisgarhi)</option>
+            </optgroup>
+            <optgroup label="Global Languages">
+              <option value="es" class="bg-slate-900 text-white">🇪🇸 Español (Spanish)</option>
+              <option value="fr" class="bg-slate-900 text-white">🇫🇷 Français (French)</option>
+              <option value="de" class="bg-slate-900 text-white">🇩🇪 Deutsch (German)</option>
+              <option value="ar" class="bg-slate-900 text-white">🇸🇦 العربية (Arabic)</option>
+              <option value="ru" class="bg-slate-900 text-white">🇷🇺 Русский (Russian)</option>
+              <option value="pt" class="bg-slate-900 text-white">🇵🇹 Português (Portuguese)</option>
+              <option value="zh" class="bg-slate-900 text-white">🇨🇳 中文 (Chinese)</option>
+              <option value="ja" class="bg-slate-900 text-white">🇯🇵 日本語 (Japanese)</option>
+              <option value="id" class="bg-slate-900 text-white">🇮🇩 Bahasa Indonesia</option>
+            </optgroup>
+          </select>
+          <button 
+            type="button"
+            onclick="openLanguageModal()" 
+            class="ml-1 bg-emerald-600/30 hover:bg-emerald-600 text-emerald-300 hover:text-white px-2 py-0.5 rounded-full text-[11px] font-bold transition flex items-center gap-1 cursor-pointer"
+            title="Browse all 36+ Languages"
+          >
+            <span>36+</span>
+            <span class="hidden md:inline">Languages</span>
+          </button>
+        </div>
+
+        <!-- Offline Mode Demo Button -->
+        <button 
+          id="offline-toggle-btn" 
+          onclick="toggleOfflineDemo()" 
+          class="flex items-center gap-1 bg-white/10 hover:bg-white/20 text-slate-200 px-2.5 py-1 rounded-full text-xs font-semibold transition"
+          title="Toggle offline connectivity mode"
+        >
+          <span>📶</span>
+          <span data-i18n="offline_toggle_btn">Offline Mode Demo</span>
+        </button>
+
+        <!-- Voice Assistant Launcher -->
+        <button 
+          onclick="openVoiceNavigatorModal()" 
+          class="flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 text-white px-3 py-1 rounded-full text-xs font-semibold transition shadow-sm"
+        >
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"></path></svg>
+          <span data-i18n="voice_assist_btn">Voice Assist</span>
+        </button>
+
+        <!-- Audio Guide Toggle -->
+        <button 
+          id="audio-guide-toggle-btn" 
+          onclick="toggleAudioGuide()" 
+          class="hidden sm:flex items-center gap-1 bg-white/10 hover:bg-white/20 text-slate-200 px-2.5 py-1 rounded-full text-xs transition"
+        >
+          <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path></svg>
+          <span id="audio-guide-status-text" data-i18n="audio_guide_off">Audio Guide: OFF</span>
+        </button>
+
+        <!-- Font Resize -->
+        <button onclick="toggleLargeFont()" class="bg-white/10 hover:bg-white/20 text-slate-200 px-2 py-1 rounded-full text-xs font-bold transition">
+          A+
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- OFFLINE MODE PERSISTENT ALERT BANNER (Active when offline) -->
+  <div id="offline-alert-banner" class="hidden bg-amber-500 text-slate-950 font-bold px-4 py-2.5 text-xs sm:text-sm border-b border-amber-600 shadow-md">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-3 flex-wrap">
+      <div class="flex items-center gap-2">
+        <span class="text-xl">⚠️</span>
+        <div>
+          <span data-i18n="offline_banner_title">Offline Mode Active (No Internet Required)</span>
+          <span class="block sm:inline font-normal text-xs text-slate-900 ml-1" data-i18n="offline_banner_desc">
+            Essential features active: Emergency SOS (108/104), IVR hotline 9456678508, Offline First Aid, and ASHA contacts.
+          </span>
+        </div>
+      </div>
+      <button onclick="openOfflineEmergencyModal()" class="bg-slate-900 hover:bg-slate-800 text-white px-3 py-1 rounded-lg text-xs font-bold transition">
+        Open Emergency Hub ➔
+      </button>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MAIN NAVIGATION BAR
+       ====================================================================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20 gap-3">
+        
+        <!-- BRAND LOGO & TITLE: SehatKosh -->
+        <a href="#home" class="flex items-center gap-3 group flex-shrink-0">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-emerald-600 to-teal-500 flex items-center justify-center shadow-lg shadow-emerald-600/20 group-hover:scale-105 transition-transform duration-200 relative">
+            <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+            </svg>
+            <span class="absolute -top-1 -right-1 flex h-3.5 w-3.5">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-3.5 w-3.5 bg-emerald-500 border-2 border-white"></span>
+            </span>
+          </div>
+
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="text-2xl sm:text-3xl font-extrabold tracking-tight bg-gradient-to-r from-emerald-700 via-teal-600 to-emerald-900 bg-clip-text text-transparent">
+                SehatKosh
+              </span>
+              <span class="text-xs bg-emerald-100 text-emerald-800 font-bold px-1.5 py-0.5 rounded border border-emerald-300">
+                सेहत कोष
+              </span>
+            </div>
+            <p class="text-xs font-medium text-slate-500 hidden sm:block" data-i18n="brand_sub">
+              Health for Everyone • Digital Health Mission
+            </p>
+          </div>
+        </a>
+
+        <!-- SEARCH BAR (With Voice Microphone) -->
+        <div class="hidden lg:flex flex-1 max-w-md mx-4">
+          <div class="relative w-full">
+            <input 
+              type="text" 
+              id="nav-search-input" 
+              placeholder="Search illness, doctor, report, medicine, or van..." 
+              data-i18n-placeholder="search_placeholder"
+              onkeydown="if(event.key === 'Enter') handleNavSearch(this.value)"
+              class="w-full bg-slate-100 focus:bg-white text-slate-800 pl-11 pr-20 py-2.5 rounded-full text-sm border border-slate-300 focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 transition outline-none"
+            >
+            <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+            </div>
+            <div class="absolute inset-y-0 right-1 flex items-center pr-1.5">
+              <button 
+                onclick="openVoiceNavigatorModal()" 
+                class="flex items-center gap-1 bg-emerald-100 hover:bg-emerald-200 text-emerald-800 px-2.5 py-1 rounded-full text-xs font-bold transition"
+                title="Voice Search"
+              >
+                <svg class="w-3.5 h-3.5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"></path></svg>
+                <span data-i18n="search_speak_btn">Speak</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- NAVIGATION MENU ITEMS -->
+        <nav class="hidden xl:flex items-center space-x-1 lg:space-x-1.5 text-xs font-semibold text-slate-700">
+          <a href="#home" class="px-2.5 py-2 hover:text-emerald-600 hover:bg-emerald-50 rounded-lg transition" data-i18n="nav_home">Home</a>
+          <a href="#zakham-scan-section" class="px-2.5 py-2 hover:text-emerald-600 hover:bg-emerald-50 rounded-lg transition" data-i18n="nav_zakham_scan">Wound Scan AI</a>
+          <a href="#report-scan-section" class="px-2.5 py-2 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition flex items-center gap-1 text-blue-700">
+            <span class="w-2 h-2 rounded-full bg-blue-500"></span>
+            <span data-i18n="nav_report_scan">Report Scan AI</span>
+          </a>
+          <a href="#van-section" onclick="openIvrModal()" class="px-2.5 py-2 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition flex items-center gap-1 text-rose-700">
+            <span>🚐</span>
+            <span data-i18n="nav_van">Medical Van (IVR)</span>
+          </a>
+          <a href="#abha-section" onclick="openAbhaModal()" class="px-2.5 py-2 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg transition flex items-center gap-1 text-indigo-700">
+            <span data-i18n="nav_abha">ABHA Card</span>
+          </a>
+          <button onclick="openAbhaHospitalsModal()" class="px-2 py-1.5 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg transition flex items-center gap-1 text-indigo-700 font-semibold cursor-pointer">
+            <span>🏥</span>
+            <span>ABHA Hospitals</span>
+          </button>
+          <a href="#appointment-section" class="px-2.5 py-2 hover:text-emerald-600 hover:bg-emerald-50 rounded-lg transition" data-i18n="nav_appointment">Appointments</a>
+          <a href="#telemedicine-section" class="px-2.5 py-2 hover:text-emerald-600 hover:bg-emerald-50 rounded-lg transition" data-i18n="nav_telemedicine">Medicines</a>
+          <button onclick="openAshaAdminModal()" class="ml-1 px-2.5 py-1.5 bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 rounded-xl transition flex items-center gap-1.5 font-bold shadow-xs cursor-pointer">
+            <span>🩺</span>
+            <span>ASHA Portal</span>
+            <span class="bg-amber-600 text-white text-[9px] px-1 py-0.2 rounded font-extrabold uppercase">Admin</span>
+          </button>
+        </nav>
+
+        <!-- REGISTER BUTTON: "हमसे जुड़ें" (Humse Jude) for Low-Literacy Comprehension -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <button 
+            onclick="openRegistrationModal()" 
+            class="pulse-cta bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-extrabold px-4 sm:px-5 py-2.5 rounded-full text-sm sm:text-base shadow-lg shadow-emerald-600/30 flex items-center gap-2 transform active:scale-95 transition cursor-pointer"
+            id="humse-jude-btn"
+          >
+            <span class="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center text-sm">
+              🤝
+            </span>
+            <div class="text-left leading-tight">
+              <span class="block text-xs sm:text-sm font-black tracking-wide" data-i18n="humse_jude_title">Join Us</span>
+              <span class="block text-[10px] font-medium text-emerald-100" data-i18n="humse_jude_sub">Humse Jude (Free)</span>
+            </div>
+          </button>
+
+          <!-- Mobile Hamburger -->
+          <button 
+            onclick="document.getElementById('mobile-drawer').classList.toggle('hidden')" 
+            class="xl:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100"
+          >
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-drawer" class="hidden xl:hidden bg-white border-b border-slate-200 px-4 py-4 space-y-2 text-sm">
+      <a href="#home" onclick="document.getElementById('mobile-drawer').classList.add('hidden')" class="block py-2 text-slate-700 font-bold border-b border-slate-100" data-i18n="nav_home">Home</a>
+      <a href="#report-scan-section" onclick="document.getElementById('mobile-drawer').classList.add('hidden')" class="block py-2 text-blue-700 font-bold border-b border-slate-100" data-i18n="nav_report_scan">📋 Report Scan AI</a>
+      <a href="#van-section" onclick="openIvrModal(); document.getElementById('mobile-drawer').classList.add('hidden')" class="block py-2 text-rose-700 font-bold border-b border-slate-100" data-i18n="nav_van">🚐 Mobile Medical Van (IVR)</a>
+      <a href="#abha-section" onclick="openAbhaModal(); document.getElementById('mobile-drawer').classList.add('hidden')" class="block py-2 text-indigo-700 font-bold border-b border-slate-100" data-i18n="nav_abha">💳 ABHA Health Account</a>
+      <button onclick="openAbhaHospitalsModal(); document.getElementById('mobile-drawer').classList.add('hidden')" class="w-full text-left py-2 text-indigo-700 font-bold border-b border-slate-100 flex items-center gap-1.5">
+        <span>🏥</span>
+        <span>ABHA Accepted Hospitals</span>
+      </button>
+      <button onclick="openAshaAdminModal(); document.getElementById('mobile-drawer').classList.add('hidden')" class="w-full text-left py-2 text-amber-800 font-bold border-b border-slate-100 flex items-center justify-between">
+        <span class="flex items-center gap-1.5">
+          <span>🩺</span>
+          <span>ASHA Worker Admin Portal</span>
+        </span>
+        <span class="bg-amber-600 text-white text-[9px] px-1.5 py-0.5 rounded font-extrabold uppercase">Login</span>
+      </button>
+      <a href="#zakham-scan-section" onclick="document.getElementById('mobile-drawer').classList.add('hidden')" class="block py-2 text-slate-700 font-bold border-b border-slate-100" data-i18n="nav_zakham_scan">🩹 Wound Scan AI</a>
+      <a href="#appointment-section" onclick="document.getElementById('mobile-drawer').classList.add('hidden')" class="block py-2 text-slate-700 font-bold border-b border-slate-100" data-i18n="nav_appointment">📅 Appointments</a>
+      <a href="#telemedicine-section" onclick="document.getElementById('mobile-drawer').classList.add('hidden')" class="block py-2 text-slate-700 font-bold" data-i18n="nav_telemedicine">💊 Medicines</a>
+    </div>
+  </header>
+
+  <!-- ======================================================================
+       HERO SECTION: Bold Large Headline (English Default & Spoken Hindi Friendly)
+       ====================================================================== -->
+  <section id="home" class="relative overflow-hidden bg-gradient-to-b from-emerald-50/70 via-white to-slate-50 py-12 sm:py-16 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+      
+      <!-- Voice guide prompt banner -->
+      <div class="inline-flex items-center gap-2 bg-emerald-100 text-emerald-900 border border-emerald-300 px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold mb-6 shadow-sm">
+        <span class="animate-pulse">🎙️</span>
+        <span data-i18n="voice_banner">Voice-guided & Visual: Speak or Tap any button to use</span>
+        <button onclick="speakText('Connect with us to take care of your health. You can scan wounds, understand medical reports, book doctor appointments, or call the mobile medical van.')" class="ml-2 underline text-emerald-800 hover:text-emerald-950" data-i18n="voice_banner_listen">
+          (Listen 🔊)
+        </button>
+      </div>
+
+      <!-- MAIN PROMINENT HEADLINE -->
+      <div class="max-w-4xl">
+        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight leading-tight sm:leading-tight mb-3">
+          <span class="block text-emerald-800" data-i18n="hero_headline_1">Connect With Us</span>
+          <span class="block bg-gradient-to-r from-emerald-700 via-teal-600 to-emerald-900 bg-clip-text text-transparent" data-i18n="hero_headline_2">
+            To Take Care of Your Health
+          </span>
+        </h1>
+
+        <!-- Romanized / Hinglish friendly subtitle for dual comprehension -->
+        <p class="text-lg sm:text-2xl font-bold text-slate-600 mb-3" data-i18n="hero_romanized">
+          "Apni sehat ka dhyan rkhne ke liye hmse connect kre"
+        </p>
+
+        <p class="text-sm sm:text-base text-slate-600 max-w-3xl leading-relaxed mb-8" data-i18n="hero_desc">
+          Whether you read or not, healthcare is easy! Just speak or upload a photo. Our AI doctor, Mobile Medical Van, and local ASHA Didi are here to help you 24x7.
+        </p>
+      </div>
+
+      <!-- 6 TACTILE QUICK ACTION CARDS (Designed for low literacy & instant presentations) -->
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4 my-8">
+        
+        <!-- 1: Report Scan AI -->
+        <div onclick="scrollToSection('report-scan-section'); triggerReportScanAI();" class="touch-card bg-white p-4 rounded-2xl border-2 border-blue-200 hover:border-blue-500 shadow-sm cursor-pointer flex flex-col items-center text-center group">
+          <div class="w-14 h-14 rounded-2xl bg-blue-100 text-blue-700 flex items-center justify-center text-2xl mb-3 group-hover:scale-110 transition shadow-inner">
+            📋
+          </div>
+          <span class="inline-block px-1.5 py-0.5 rounded-full bg-blue-100 text-blue-800 text-[10px] font-bold mb-1" data-i18n="card_report_badge">
+            Lab & X-Ray AI
+          </span>
+          <h3 class="text-sm font-extrabold text-slate-900 mb-0.5" data-i18n="card_report_title">Scan Lab Report</h3>
+          <p class="text-[11px] text-slate-500 mb-2" data-i18n="card_report_sub">Easy Language Report AI</p>
+          <button class="mt-auto w-full py-1.5 bg-blue-600 text-white rounded-xl text-xs font-bold" data-i18n="card_report_btn">
+            Explain ➔
+          </button>
+        </div>
+
+        <!-- 2: Mobile Medical Van (IVR: 9456678508) -->
+        <div onclick="openIvrModal()" class="touch-card bg-white p-4 rounded-2xl border-2 border-rose-200 hover:border-rose-500 shadow-sm cursor-pointer flex flex-col items-center text-center group">
+          <div class="w-14 h-14 rounded-2xl bg-rose-100 text-rose-700 flex items-center justify-center text-2xl mb-3 group-hover:scale-110 transition shadow-inner">
+            🚐
+          </div>
+          <span class="inline-block px-1.5 py-0.5 rounded-full bg-rose-100 text-rose-800 text-[10px] font-bold mb-1" data-i18n="card_van_badge">
+            Emergency & Clinic
+          </span>
+          <h3 class="text-sm font-extrabold text-slate-900 mb-0.5" data-i18n="card_van_title">Mobile Medical Van</h3>
+          <p class="text-[11px] text-slate-500 mb-2" data-i18n="card_van_sub">IVR: 9456678508</p>
+          <button class="mt-auto w-full py-1.5 bg-rose-600 text-white rounded-xl text-xs font-bold" data-i18n="card_van_btn">
+            Call Van ➔
+          </button>
+        </div>
+
+        <!-- 3: ABHA Health Account -->
+        <div onclick="openAbhaModal()" class="touch-card bg-white p-4 rounded-2xl border-2 border-indigo-200 hover:border-indigo-500 shadow-sm cursor-pointer flex flex-col items-center text-center group">
+          <div class="w-14 h-14 rounded-2xl bg-indigo-100 text-indigo-700 flex items-center justify-center text-2xl mb-3 group-hover:scale-110 transition shadow-inner">
+            💳
+          </div>
+          <span class="inline-block px-1.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-[10px] font-bold mb-1" data-i18n="card_abha_badge">
+            Govt Health ID
+          </span>
+          <h3 class="text-sm font-extrabold text-slate-900 mb-0.5" data-i18n="card_abha_title">ABHA Account</h3>
+          <p class="text-[11px] text-slate-500 mb-2" data-i18n="card_abha_sub">14-Digit / Mobile</p>
+          <button class="mt-auto w-full py-1.5 bg-indigo-600 text-white rounded-xl text-xs font-bold" data-i18n="card_abha_btn">
+            ABHA Wallet ➔
+          </button>
+        </div>
+
+        <!-- 4: Zakham Scan AI -->
+        <div onclick="scrollToSection('zakham-scan-section'); triggerScanDemo('cut');" class="touch-card bg-white p-4 rounded-2xl border-2 border-emerald-200 hover:border-emerald-500 shadow-sm cursor-pointer flex flex-col items-center text-center group">
+          <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-2xl mb-3 group-hover:scale-110 transition shadow-inner">
+            🩹
+          </div>
+          <span class="inline-block px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold mb-1" data-i18n="card_wound_badge">
+            AI Camera Scan
+          </span>
+          <h3 class="text-sm font-extrabold text-slate-900 mb-0.5" data-i18n="card_wound_title">Scan Wound</h3>
+          <p class="text-[11px] text-slate-500 mb-2" data-i18n="card_wound_sub">Zakham Scan AI</p>
+          <button class="mt-auto w-full py-1.5 bg-emerald-600 text-white rounded-xl text-xs font-bold" data-i18n="card_wound_btn">
+            Check Wound ➔
+          </button>
+        </div>
+
+        <!-- 5: Book Appointment with SMS & Fingerprint -->
+        <div onclick="openAppointmentModal()" class="touch-card bg-white p-4 rounded-2xl border-2 border-teal-200 hover:border-teal-500 shadow-sm cursor-pointer flex flex-col items-center text-center group">
+          <div class="w-14 h-14 rounded-2xl bg-teal-100 text-teal-700 flex items-center justify-center text-2xl mb-3 group-hover:scale-110 transition shadow-inner">
+            🩺
+          </div>
+          <span class="inline-block px-1.5 py-0.5 rounded-full bg-teal-100 text-teal-800 text-[10px] font-bold mb-1" data-i18n="card_doc_badge">
+            Hospital & PHC
+          </span>
+          <h3 class="text-sm font-extrabold text-slate-900 mb-0.5" data-i18n="card_doc_title">Appointment</h3>
+          <p class="text-[11px] text-slate-500 mb-2" data-i18n="card_doc_sub">SMS & Fingerprint</p>
+          <button class="mt-auto w-full py-1.5 bg-teal-600 text-white rounded-xl text-xs font-bold" data-i18n="card_doc_btn">
+            Get Token ➔
+          </button>
+        </div>
+
+        <!-- 6: Video Teleconsult -->
+        <div onclick="openTeleconsultModal()" class="touch-card bg-white p-4 rounded-2xl border-2 border-purple-200 hover:border-purple-500 shadow-sm cursor-pointer flex flex-col items-center text-center group">
+          <div class="w-14 h-14 rounded-2xl bg-purple-100 text-purple-700 flex items-center justify-center text-2xl mb-3 group-hover:scale-110 transition shadow-inner">
+            📱
+          </div>
+          <span class="inline-block px-1.5 py-0.5 rounded-full bg-purple-100 text-purple-800 text-[10px] font-bold mb-1" data-i18n="card_video_badge">
+            Live Video Phone
+          </span>
+          <h3 class="text-sm font-extrabold text-slate-900 mb-0.5" data-i18n="card_video_title">Teleconsult</h3>
+          <p class="text-[11px] text-slate-500 mb-2" data-i18n="card_video_sub">Talk to Doctor Live</p>
+          <button class="mt-auto w-full py-1.5 bg-purple-600 text-white rounded-xl text-xs font-bold" data-i18n="card_video_btn">
+            Video Call ➔
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Trust Bar -->
+      <div class="mt-8 pt-6 border-t border-slate-200/80 grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+        <div>
+          <div class="text-xl sm:text-2xl font-black text-emerald-700" data-i18n="stat_free">100% Free</div>
+          <div class="text-xs text-slate-500 font-medium" data-i18n="stat_free_desc">Public Health Scheme</div>
+        </div>
+        <div>
+          <div class="text-xl sm:text-2xl font-black text-rose-600" data-i18n="stat_ivr">IVR: 9456678508</div>
+          <div class="text-xs text-slate-500 font-medium" data-i18n="stat_ivr_desc">Mobile Medical Van</div>
+        </div>
+        <div>
+          <div class="text-xl sm:text-2xl font-black text-indigo-700" data-i18n="stat_abha">ABHA Enabled</div>
+          <div class="text-xs text-slate-500 font-medium" data-i18n="stat_abha_desc">ABDM Health Records</div>
+        </div>
+        <div>
+          <div class="text-xl sm:text-2xl font-black text-amber-600" data-i18n="stat_offline">Offline Ready</div>
+          <div class="text-xs text-slate-500 font-medium" data-i18n="stat_offline_desc">Works Without Internet</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       FEATURE 1: REPORT SCAN AI (Medical Report Scanner)
+       ====================================================================== -->
+  <section id="report-scan-section" class="py-14 bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-2xl bg-blue-600 text-white flex items-center justify-center text-2xl shadow-md">
+            📋
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h2 class="text-2xl sm:text-3xl font-black text-slate-900" data-i18n="report_scan_title">
+                Report Scan AI (Medical Report Reader)
+              </h2>
+              <span class="bg-blue-600 text-white text-xs font-bold px-2 py-0.5 rounded-full animate-pulse">
+                New Feature
+              </span>
+            </div>
+            <p class="text-slate-600 text-sm mt-0.5" data-i18n="report_scan_sub">
+              Upload an image of your blood test, urine test, or prescription. AI explains it in simple, jargon-free words.
+            </p>
+          </div>
+        </div>
+
+        <button onclick="readReportResultsAudio()" class="listen-chip flex items-center gap-1.5 text-xs font-bold bg-blue-50 text-blue-800 px-3.5 py-1.5 rounded-full border border-blue-300">
+          <span>🔊 Listen to Report Explanation</span>
+        </button>
+      </div>
+
+      <!-- Playground Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        
+        <!-- Left: Image Scanner with OCR Laser & Drag/Drop Upload -->
+        <div class="lg:col-span-5 bg-slate-900 rounded-2xl overflow-hidden shadow-xl border-4 border-slate-800 relative">
+          
+          <div 
+            id="report-dropzone" 
+            ondragover="handleReportDragOver(event)" 
+            ondragleave="handleReportDragLeave(event)" 
+            ondrop="handleReportDrop(event)"
+            class="relative w-full h-80 flex items-center justify-center bg-slate-950 transition border-2 border-dashed border-transparent cursor-pointer group"
+            title="Drag and drop medical report here or click upload"
+          >
+            <img 
+              id="report-preview-image" 
+              src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=700&q=80" 
+              alt="Medical Report" 
+              class="w-full h-full object-cover"
+            >
+
+            <!-- Blue Scanning Laser -->
+            <div id="report-laser-bar" class="report-scanner-laser hidden"></div>
+
+            <!-- OCR Scanning Overlay -->
+            <div id="report-scanning-overlay" class="hidden absolute inset-0 bg-slate-950/80 flex flex-col items-center justify-center text-white backdrop-blur-xs">
+              <div class="w-14 h-14 rounded-full border-4 border-blue-500 border-t-transparent animate-spin mb-3"></div>
+              <div class="text-base font-bold text-blue-400">OCR & Clinical Extraction...</div>
+              <div class="text-xs text-slate-300">Reading Hemoglobin, Sugar, Enzymes</div>
+            </div>
+
+            <!-- OCR Bounding Boxes simulation -->
+            <div class="ocr-box top-10 left-10 w-44 h-8 pointer-events-none"></div>
+            <div class="ocr-box top-24 left-10 w-52 h-10 pointer-events-none"></div>
+            <div class="ocr-box bottom-14 left-10 w-60 h-8 pointer-events-none"></div>
+
+            <!-- Drag & Drop overlay prompt -->
+            <div class="absolute bottom-2 left-2 right-2 bg-slate-950/80 backdrop-blur-xs text-white text-[11px] py-1 px-2.5 rounded-lg border border-slate-700/80 flex items-center justify-between opacity-85 group-hover:opacity-100 transition">
+              <span id="report-upload-status" class="truncate font-medium text-slate-300">📸 Drop photo here or use camera upload</span>
+              <span class="text-blue-400 font-bold ml-1 flex-shrink-0">Ready</span>
+            </div>
+          </div>
+
+          <!-- Presets and upload bar -->
+          <div class="p-3 bg-slate-900 flex flex-wrap items-center justify-between gap-2 text-white">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <button id="report-preset-cbc" onclick="selectReportPreset('cbc')" class="px-2 py-1 rounded text-xs font-bold bg-blue-600/30 text-blue-300 border border-blue-500 ring-2 ring-blue-500" data-i18n="report_btn_cbc">1. Blood Test (CBC)</button>
+              <button id="report-preset-sugar" onclick="selectReportPreset('sugar')" class="px-2 py-1 rounded text-xs font-bold bg-slate-800 text-slate-300 border border-slate-700" data-i18n="report_btn_sugar">2. Sugar & HbA1c</button>
+              <button id="report-preset-lipid" onclick="selectReportPreset('lipid')" class="px-2 py-1 rounded text-xs font-bold bg-slate-800 text-slate-300 border border-slate-700" data-i18n="report_btn_lipid">3. Cholesterol</button>
+            </div>
+
+            <!-- Prominent Upload & Camera Button -->
+            <label class="cursor-pointer bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white text-xs px-3 py-1.5 rounded-xl flex items-center gap-1.5 transition font-extrabold shadow-md active:scale-95">
+              <svg class="w-4 h-4 text-blue-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+              <span>Upload Report / कैमरा</span>
+              <input type="file" id="report-file-input" accept="image/*,.pdf" capture="environment" class="hidden" onchange="handleCustomReportUpload(event)">
+            </label>
+          </div>
+
+          <!-- Start Scan Button -->
+          <div class="p-3 bg-slate-950 border-t border-slate-800">
+            <button 
+              id="report-start-scan-btn" 
+              onclick="triggerReportScanAI()" 
+              class="w-full py-3 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-extrabold text-sm rounded-xl flex items-center justify-center gap-2 shadow-lg transition active:scale-95"
+            >
+              <span>🔬</span>
+              <span data-i18n="report_start_btn">Explain This Report (Analyze AI)</span>
+            </button>
+          </div>
+
+          <!-- Local Media Vault for Reports (Cloudinary-style Local Storage Gallery) -->
+          <div class="p-3 bg-slate-950/90 border-t border-slate-800/80 text-xs">
+            <div class="flex items-center justify-between text-slate-400 mb-2">
+              <span class="flex items-center gap-1 text-[11px] font-bold text-blue-400">
+                <span>💾 Local Report Vault</span>
+                <span class="text-[9px] text-slate-500">(Stored Locally In Browser)</span>
+              </span>
+              <button onclick="clearReportVault()" class="text-[10px] text-slate-500 hover:text-rose-400">Clear</button>
+            </div>
+            <div id="report-vault-thumbnails" class="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
+              <!-- Dynamically populated via JS -->
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right: Easy Understandable Report Explanation Card -->
+        <div class="lg:col-span-7">
+          
+          <!-- Idle State -->
+          <div id="report-idle-card" class="bg-slate-50 p-6 rounded-2xl border border-slate-200 text-center flex flex-col items-center justify-center min-h-[360px]">
+            <div class="w-16 h-16 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center text-3xl mb-3">
+              📑
+            </div>
+            <h4 class="text-lg font-bold text-slate-800 mb-1">Upload Your Medical Report or Select a Sample</h4>
+            <p class="text-xs text-slate-500 max-w-md mb-4">
+              Our clinical language model translates complex medical numbers into simple, clear guidance that anyone can understand.
+            </p>
+            <div class="flex flex-wrap gap-2 justify-center">
+              <button onclick="triggerReportScanAI()" class="px-4 py-2 bg-blue-600 text-white rounded-xl text-xs font-bold hover:bg-blue-700 transition">
+                Run Demo Analysis ➔
+              </button>
+              <label class="cursor-pointer px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-800 rounded-xl text-xs font-bold transition flex items-center gap-1">
+                <span>📸 Upload Photo / कैमरा</span>
+                <input type="file" accept="image/*,.pdf" class="hidden" onchange="handleCustomReportUpload(event)">
+              </label>
+            </div>
+          </div>
+
+          <!-- Active Analysis Card -->
+          <div id="report-results-card" class="hidden bg-white p-5 rounded-2xl border-2 border-blue-300 shadow-lg space-y-4">
+            
+            <div class="flex items-center justify-between border-b pb-2">
+              <div>
+                <span id="res-report-type" class="text-[10px] font-bold text-blue-600 uppercase">Blood Pathology Report</span>
+                <h3 id="res-report-title" class="text-lg font-black text-slate-900">Complete Blood Count (CBC)</h3>
+              </div>
+              <span id="res-report-severity" class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800 border border-amber-300">
+                Needs Attention
+              </span>
+            </div>
+
+            <!-- Table of Lab Values -->
+            <div class="overflow-x-auto">
+              <table class="w-full text-left">
+                <thead>
+                  <tr class="text-[11px] text-slate-400 border-b">
+                    <th class="py-1">Test Name</th>
+                    <th class="py-1">Result</th>
+                    <th class="py-1">Normal Range</th>
+                    <th class="py-1">Status</th>
+                  </tr>
+                </thead>
+                <tbody id="res-report-table-body">
+                  <!-- Populated via JS -->
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Plain Language Explanation Box -->
+            <div class="bg-blue-50/70 p-4 rounded-xl border border-blue-200">
+              <div class="flex items-center justify-between text-xs font-bold text-blue-900 mb-1">
+                <span>💡 What This Means in Simple Words (सरल भाषा में मतलब):</span>
+                <button onclick="readReportResultsAudio()" class="text-blue-700 hover:text-blue-900 underline text-[11px]">
+                  🔊 Listen
+                </button>
+              </div>
+              <p id="res-report-simple-text" class="text-xs sm:text-sm text-slate-800 leading-relaxed font-medium">
+                <!-- Populated via JS -->
+              </p>
+            </div>
+
+            <!-- Action Steps -->
+            <div>
+              <div class="text-xs font-bold text-slate-700 uppercase mb-1.5">
+                🥗 Recommended Next Steps & Diet:
+              </div>
+              <ul id="res-report-steps-list" class="space-y-1.5">
+                <!-- Populated via JS -->
+              </ul>
+            </div>
+
+            <!-- Share with Doctor / Teleconsult CTA -->
+            <div class="pt-2 border-t flex gap-2">
+              <button onclick="openTeleconsultModal()" class="flex-1 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-1.5">
+                <span>👨‍⚕️ Show This Report to Tele-Doctor</span>
+              </button>
+              <button onclick="openIvrModal()" class="py-2 px-3 bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-300 rounded-xl text-xs font-bold">
+                Call Medical Van
+              </button>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       FEATURE 2: MOBILE MEDICAL VAN & IVR SYSTEM (9456678508)
+       ====================================================================== -->
+  <section id="van-section" class="py-14 bg-gradient-to-br from-rose-50/70 via-white to-orange-50/40 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        
+        <div class="lg:col-span-6 space-y-4">
+          <div class="flex items-center gap-2">
+            <span class="w-10 h-10 rounded-xl bg-rose-600 text-white flex items-center justify-center text-xl shadow-md">
+              🚐
+            </span>
+            <span class="text-xs font-bold uppercase tracking-wider text-rose-700 bg-rose-100 px-3 py-1 rounded-full">
+              Chalti-Phirti Clinic & Emergency Ambulance
+            </span>
+          </div>
+
+          <h2 class="text-3xl font-black text-slate-900" data-i18n="van_title">
+            Mobile Medical Van & IVR Booking (9456678508)
+          </h2>
+
+          <p class="text-slate-600 text-sm leading-relaxed" data-i18n="van_sub">
+            Chalti-phirti Clinic equipped with doctor, medicines, ECG, and emergency ICU van dispatch.
+          </p>
+
+          <!-- IVR Number Call Card -->
+          <div class="bg-white p-5 rounded-2xl border-2 border-rose-300 shadow-md">
+            <div class="text-xs text-slate-500 font-bold uppercase">Official Demo IVR Helpline:</div>
+            <div class="flex items-center justify-between mt-1">
+              <span class="text-3xl font-black text-rose-600 font-mono tracking-wider">
+                9456678508
+              </span>
+              <button onclick="openIvrModal()" class="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-xs rounded-xl shadow transition">
+                📞 Call Simulator
+              </button>
+            </div>
+            
+            <div class="grid grid-cols-2 gap-2.5 mt-4 pt-3 border-t border-slate-100 text-xs">
+              <div class="p-2.5 bg-rose-50 rounded-xl border border-rose-200">
+                <strong class="block text-rose-800" data-i18n="van_press_1_label">Press 1: Schedule Clinic Visit</strong>
+                <span class="text-slate-500 text-[11px]">Doctors visit your village</span>
+              </div>
+              <div class="p-2.5 bg-rose-50 rounded-xl border border-rose-200">
+                <strong class="block text-rose-800" data-i18n="van_press_2_label">Press 2: Emergency Van Dispatch</strong>
+                <span class="text-slate-500 text-[11px]">GPS tracked ICU ambulance</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Mobile Van Equipment & Status Preview -->
+        <div class="lg:col-span-6">
+          <div class="bg-slate-900 text-white rounded-3xl p-6 shadow-xl border-2 border-slate-800 relative overflow-hidden">
+            <div class="flex justify-between items-start mb-4">
+              <div>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-400 text-xs font-bold border border-emerald-500/30">
+                  <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                  Active on Village Route
+                </span>
+                <h3 class="text-xl font-black text-white mt-2">Mobile Van #UP-32-MV-2026</h3>
+                <p class="text-xs text-slate-400">Serving Rampur, Sundarnagar, and Kalyanpur Panchayats</p>
+              </div>
+              <span class="text-3xl">🩺</span>
+            </div>
+
+            <!-- Onboard Specs -->
+            <div class="grid grid-cols-2 gap-2 text-xs text-slate-300 my-4">
+              <div class="bg-slate-800 p-2.5 rounded-xl border border-slate-700 flex items-center gap-2">
+                <span>🫁</span>
+                <span>Oxygen & Ventilator</span>
+              </div>
+              <div class="bg-slate-800 p-2.5 rounded-xl border border-slate-700 flex items-center gap-2">
+                <span>📈</span>
+                <span>12-Lead ECG Machine</span>
+              </div>
+              <div class="bg-slate-800 p-2.5 rounded-xl border border-slate-700 flex items-center gap-2">
+                <span>💊</span>
+                <span>Free Generic Pharmacy</span>
+              </div>
+              <div class="bg-slate-800 p-2.5 rounded-xl border border-slate-700 flex items-center gap-2">
+                <span>🩸</span>
+                <span>Blood & Sugar Test Lab</span>
+              </div>
+            </div>
+
+            <button onclick="openIvrModal()" class="w-full py-3 bg-gradient-to-r from-rose-600 to-orange-600 hover:from-rose-700 hover:to-orange-700 text-white font-extrabold text-sm rounded-xl flex items-center justify-center gap-2 transition active:scale-95 shadow-lg">
+              <span>📞 Dial IVR 9456678508 Now</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       FEATURE 3: ABHA (Ayushman Bharat Health Account)
+       ====================================================================== -->
+  <section id="abha-section" class="py-14 bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="bg-gradient-to-br from-indigo-50/70 via-white to-blue-50/50 rounded-3xl p-6 sm:p-10 border-2 border-indigo-200 shadow-md">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-2xl bg-indigo-600 text-white flex items-center justify-center text-2xl shadow-md">
+              💳
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <h2 class="text-2xl sm:text-3xl font-black text-slate-900" data-i18n="abha_title">
+                  ABHA (Ayushman Bharat Health Account)
+                </h2>
+                <span class="bg-indigo-100 text-indigo-800 text-xs font-bold px-2.5 py-0.5 rounded-full border border-indigo-300" data-i18n="abha_badge_verified">
+                  ABDM Compliant
+                </span>
+              </div>
+              <p class="text-slate-600 text-sm mt-0.5" data-i18n="abha_sub">
+                Access, fetch, and safely store your family's medical records with Government of India ABHA ID.
+              </p>
+            </div>
+          </div>
+
+          <button onclick="openAbhaModal()" class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs sm:text-sm rounded-xl shadow transition" data-i18n="abha_login_btn">
+            Login to ABHA Account
+          </button>
+        </div>
+
+        <!-- Visual ABHA Preview Card -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          
+          <div class="lg:col-span-6 abha-card-gradient text-white p-6 rounded-2xl shadow-xl relative overflow-hidden">
+            <div class="flex justify-between items-start mb-4">
+              <div>
+                <span class="text-[10px] text-emerald-400 font-bold uppercase tracking-wider">Government of India • National Health Authority</span>
+                <h3 class="text-xl font-black text-white mt-1">Ayushman Bharat Health Account</h3>
+              </div>
+              <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center font-black text-emerald-400 text-sm">
+                ABHA
+              </div>
+            </div>
+
+            <div class="my-5 flex items-center gap-4">
+              <div class="w-16 h-16 rounded-xl bg-slate-700 border-2 border-emerald-400 overflow-hidden flex-shrink-0">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80" alt="Citizen Photo" class="w-full h-full object-cover">
+              </div>
+              <div>
+                <div class="text-xs text-slate-300">Name: <strong class="text-white">Rajesh Kumar</strong></div>
+                <div class="text-xs text-slate-300">ABHA Number: <strong class="text-emerald-300 font-mono">91-4092-8812-4509</strong></div>
+                <div class="text-xs text-slate-300">ABHA Address: <strong class="text-white font-mono">rajesh.kumar@abdm</strong></div>
+              </div>
+            </div>
+
+            <div class="flex justify-between items-end pt-3 border-t border-white/20 text-[10px] text-slate-400">
+              <span>Linked to Aadhaar & Mobile</span>
+              <span class="text-emerald-400 font-bold">● Active Status</span>
+            </div>
+          </div>
+
+          <!-- Benefits checklist -->
+          <div class="lg:col-span-6 space-y-2.5 text-xs text-slate-700">
+            <div class="p-3 bg-white rounded-xl border border-indigo-100 shadow-xs flex items-center gap-3">
+              <span class="text-xl">🏥</span>
+              <span><strong>No Paper Needed:</strong> Doctors can view past prescriptions with your digital consent.</span>
+            </div>
+            <div class="p-3 bg-white rounded-xl border border-indigo-100 shadow-xs flex items-center gap-3">
+              <span class="text-xl">🔒</span>
+              <span><strong>14-Digit ID or Mobile:</strong> Login anytime using 14-digit ABHA ID or your phone number.</span>
+            </div>
+            <div class="p-3 bg-white rounded-xl border border-indigo-100 shadow-xs flex items-center gap-3">
+              <span class="text-xl">📑</span>
+              <span><strong>Vaccines & Lab Tests:</strong> All historical hospital visits automatically synced into one wallet.</span>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       FEATURE 4: ZAKHAM SCAN AI
+       ====================================================================== -->
+  <section id="zakham-scan-section" class="py-14 bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="bg-gradient-to-br from-emerald-50 via-white to-teal-50/40 rounded-3xl p-6 sm:p-10 border-2 border-emerald-200 shadow-xl">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-600 text-white flex items-center justify-center text-2xl shadow-md">
+              🩹
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <h3 class="text-2xl sm:text-3xl font-black text-slate-900">
+                  Zakham Scan AI (Wound Diagnostic Engine)
+                </h3>
+                <span class="bg-emerald-600 text-white text-xs font-bold px-2 py-0.5 rounded-full animate-pulse">
+                  Live Vision AI
+                </span>
+              </div>
+              <p class="text-slate-600 text-sm">
+                Point your phone camera to scan cuts, burns, or chronic ulcers for instant triage and first-aid.
+              </p>
+            </div>
+          </div>
+
+          <button onclick="triggerScanDemo('cut')" class="listen-chip flex items-center gap-1.5 text-xs font-bold bg-white text-emerald-800 px-3.5 py-1.5 rounded-full border border-emerald-300 shadow-sm">
+            <span>🔊 How It Works (Listen)</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          
+          <div class="lg:col-span-6 bg-slate-900 rounded-2xl overflow-hidden shadow-2xl relative border-4 border-slate-800">
+            <div 
+              id="wound-dropzone" 
+              ondragover="handleWoundDragOver(event)" 
+              ondragleave="handleWoundDragLeave(event)" 
+              ondrop="handleWoundDrop(event)"
+              class="relative w-full h-80 flex items-center justify-center bg-slate-950 transition border-2 border-dashed border-transparent cursor-pointer group"
+              title="Drag and drop wound photo here or use camera upload"
+            >
+              <img id="scan-preview-image" src="https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?auto=format&fit=crop&w=600&q=80" alt="Wound" class="w-full h-full object-cover">
+              <div id="scanner-laser-bar" class="scanner-laser hidden"></div>
+              <div id="scanning-overlay" class="hidden absolute inset-0 bg-slate-950/70 flex flex-col items-center justify-center text-white backdrop-blur-xs">
+                <div class="w-16 h-16 rounded-full border-4 border-emerald-500 border-t-transparent animate-spin mb-4"></div>
+                <div class="text-base font-bold text-emerald-400">AI Measuring Tissue Depth & Erythema...</div>
+              </div>
+
+              <!-- Drag & Drop overlay prompt -->
+              <div class="absolute bottom-2 left-2 right-2 bg-slate-950/80 backdrop-blur-xs text-white text-[11px] py-1 px-2.5 rounded-lg border border-slate-700/80 flex items-center justify-between opacity-85 group-hover:opacity-100 transition">
+                <span id="wound-upload-status" class="truncate font-medium text-slate-300">📸 Drop wound photo or use camera</span>
+                <span class="text-emerald-400 font-bold ml-1 flex-shrink-0">Ready</span>
+              </div>
+            </div>
+
+            <!-- Controls bar beneath photo -->
+            <div class="p-3.5 bg-slate-900 flex flex-wrap items-center justify-between gap-2.5 text-white border-t border-slate-800">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="text-[11px] text-slate-400 font-bold">Sample:</span>
+                <button id="preset-btn-cut" onclick="selectWoundPreset('cut')" class="px-2 py-1 rounded text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500 ring-2 ring-emerald-500">1. Cut</button>
+                <button id="preset-btn-burn" onclick="selectWoundPreset('burn')" class="px-2 py-1 rounded text-xs font-bold bg-slate-800 text-slate-300 border border-slate-700">2. Burn</button>
+                <button id="preset-btn-ulcer" onclick="selectWoundPreset('ulcer')" class="px-2 py-1 rounded text-xs font-bold bg-slate-800 text-slate-300 border border-slate-700">3. Ulcer</button>
+              </div>
+
+              <!-- Upload Wound Photo Button (Cloudinary-style Local Storage) -->
+              <label class="cursor-pointer bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white text-xs px-3 py-1.5 rounded-xl flex items-center gap-1.5 transition font-extrabold shadow-md active:scale-95">
+                <svg class="w-4 h-4 text-emerald-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                <span>Upload Wound / कैमरा</span>
+                <input type="file" id="wound-file-input" accept="image/*" capture="environment" class="hidden" onchange="handleCustomWoundUpload(event)">
+              </label>
+            </div>
+
+            <!-- Start Scan Button -->
+            <div class="p-3 bg-slate-950 border-t border-slate-800">
+              <button id="start-scan-btn" onclick="triggerScanDemo()" class="w-full py-3 bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white font-extrabold text-sm rounded-xl flex items-center justify-center gap-2 shadow-lg transition active:scale-95">
+                <span>Start AI Wound Scan</span>
+              </button>
+            </div>
+
+            <!-- Local Media Vault (Cloudinary-like Local Storage Gallery) -->
+            <div class="p-3 bg-slate-950/90 border-t border-slate-800/80 text-xs">
+              <div class="flex items-center justify-between text-slate-400 mb-2">
+                <span class="flex items-center gap-1 text-[11px] font-bold text-emerald-400">
+                  <span>💾 Local Media Vault</span>
+                  <span class="text-[9px] text-slate-500">(Stored Locally In Browser)</span>
+                </span>
+                <button onclick="clearWoundVault()" class="text-[10px] text-slate-500 hover:text-rose-400">Clear</button>
+              </div>
+              <div id="wound-vault-thumbnails" class="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
+                <!-- Dynamically populated via JS -->
+              </div>
+            </div>
+
+          </div>
+
+          <div class="lg:col-span-6">
+            <div id="scan-idle-card" class="bg-white p-6 rounded-2xl border border-slate-200 text-center flex flex-col items-center justify-center min-h-[360px]">
+              <div class="w-16 h-16 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center text-3xl mb-3">
+                🩹
+              </div>
+              <h4 class="text-lg font-bold text-slate-800 mb-1">Ready for Wound Scan</h4>
+              <p class="text-xs text-slate-500 max-w-sm mb-4">
+                Click a sample above or tap <strong>'Upload Wound / कैमरा'</strong> to upload your own wound photo. Our AI will analyze tissue redness, infection risk, and provide tailored suggestions.
+              </p>
+              <div class="flex gap-2">
+                <button onclick="triggerScanDemo('cut')" class="px-4 py-2 bg-emerald-600 text-white rounded-xl text-xs font-bold">
+                  Demo Cut Scan ➔
+                </button>
+                <label class="cursor-pointer px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-bold transition">
+                  Upload Photo
+                  <input type="file" accept="image/*" class="hidden" onchange="handleCustomWoundUpload(event)">
+                </label>
+              </div>
+            </div>
+
+            <!-- Enhanced Dynamic Results Card with Clinical Suggestions & Reviews -->
+            <div id="scan-results-card" class="hidden bg-white p-5 rounded-2xl border-2 border-emerald-300 shadow-lg space-y-3.5">
+              
+              <div class="flex items-center justify-between border-b pb-2">
+                <div>
+                  <div id="report-asset-badge" class="hidden text-[10px] font-mono text-emerald-700 font-bold bg-emerald-50 px-2 py-0.5 rounded inline-block mb-1">
+                    Asset ID: local_asset_9921
+                  </div>
+                  <h4 id="report-wound-title" class="text-base font-black text-slate-900">Minor Cut</h4>
+                  <p id="report-wound-category" class="text-xs text-slate-500">Sharp surface cut</p>
+                </div>
+                <div id="report-severity-badge" class="px-2.5 py-1 rounded-full font-bold text-xs bg-emerald-100 text-emerald-800">
+                  Mild (कम)
+                </div>
+              </div>
+
+              <!-- Indicators: Infection Risk & Inflammation Erythema Index -->
+              <div class="grid grid-cols-2 gap-2 text-xs">
+                <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+                  <span class="text-slate-500 font-bold block text-[10px] uppercase">Infection Risk:</span>
+                  <span id="report-infection-risk" class="font-extrabold text-slate-900 text-sm">12%</span>
+                </div>
+                <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+                  <span class="text-slate-500 font-bold block text-[10px] uppercase">Inflammation Index:</span>
+                  <span id="report-erythema-index" class="font-extrabold text-emerald-700 text-sm">Moderate (46%)</span>
+                </div>
+              </div>
+
+              <!-- AI Clinical Review & Suggestions Box -->
+              <div class="p-3 rounded-xl bg-emerald-50/70 border border-emerald-200 text-xs">
+                <div class="flex items-center justify-between text-emerald-900 font-bold mb-1">
+                  <span>💡 AI Review & Clinical Suggestion (सुझाव):</span>
+                  <button onclick="readWoundReportAudio()" class="text-emerald-700 hover:text-emerald-900 underline text-[11px] font-bold">
+                    🔊 Listen
+                  </button>
+                </div>
+                <p id="report-ai-review-text" class="text-slate-800 leading-relaxed font-medium">
+                  Wound shows clean tissue margins with mild superficial inflammation. No immediate signs of necrotic tissue.
+                </p>
+              </div>
+
+              <!-- Immediate First Aid List -->
+              <div>
+                <div class="text-xs font-bold text-slate-700 uppercase mb-1">Recommended First-Aid Checklist:</div>
+                <ul id="report-firstaid-list" class="space-y-1.5"></ul>
+              </div>
+
+              <!-- Actions -->
+              <div class="pt-2 border-t flex gap-2">
+                <button onclick="openTeleconsultModal()" class="flex-1 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl flex items-center justify-center gap-1.5 transition">
+                  <span>👨‍⚕️ Send Wound to Tele-Doctor</span>
+                </button>
+                <button onclick="openIvrModal()" class="py-2 px-3 bg-rose-50 text-rose-800 border border-rose-300 font-bold text-xs rounded-xl">
+                  Call Medical Van
+                </button>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       FEATURE 5 & 6: APPOINTMENT & TELECONSULTATION
+       ====================================================================== -->
+  <section id="appointment-section" class="py-14 bg-slate-50 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        
+        <!-- Doctor Appointment Card with SMS & Biometric -->
+        <div class="bg-white rounded-3xl p-6 sm:p-8 border-2 border-teal-200 shadow-md flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="w-12 h-12 rounded-2xl bg-teal-600 text-white flex items-center justify-center text-2xl shadow-md">
+                🩺
+              </span>
+              <span class="text-xs bg-teal-100 text-teal-800 font-bold px-2.5 py-1 rounded-full">
+                SMS + Biometric Option
+              </span>
+            </div>
+
+            <h3 class="text-2xl font-black text-slate-900 mb-1" data-i18n="appt_title">
+              Book Doctor Appointment
+            </h3>
+            <p class="text-slate-600 text-xs sm:text-sm mb-6" data-i18n="appt_sub">
+              Get your hospital queue token with SMS reminders and Aadhaar fingerprint biometric verification.
+            </p>
+
+            <div class="space-y-2 mb-6 text-xs text-slate-700">
+              <div class="p-3 bg-slate-50 rounded-xl border border-slate-200 flex items-center gap-2">
+                <span>📩</span>
+                <span>Instant SMS Token & reminder message 2 hours before your slot.</span>
+              </div>
+              <div class="p-3 bg-slate-50 rounded-xl border border-slate-200 flex items-center gap-2">
+                <span>👆</span>
+                <span>Biometric Aadhaar fingerprint option for rural CSC / PHC counters.</span>
+              </div>
+            </div>
+          </div>
+
+          <button onclick="openAppointmentModal()" class="w-full py-3.5 bg-teal-600 hover:bg-teal-700 text-white font-extrabold text-sm rounded-xl shadow-lg transition active:scale-95 flex items-center justify-center gap-2">
+            <span>Book Appointment Token</span>
+          </button>
+        </div>
+
+        <!-- Teleconsultation Video Call Card -->
+        <div class="bg-white rounded-3xl p-6 sm:p-8 border-2 border-purple-200 shadow-md flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="w-12 h-12 rounded-2xl bg-purple-600 text-white flex items-center justify-center text-2xl shadow-md">
+                📱
+              </span>
+              <span class="text-xs bg-purple-100 text-purple-800 font-bold px-2.5 py-1 rounded-full">
+                Live Video Call
+              </span>
+            </div>
+
+            <h3 class="text-2xl font-black text-slate-900 mb-1" data-i18n="tele_title">
+              Video Teleconsultation
+            </h3>
+            <p class="text-slate-600 text-xs sm:text-sm mb-6" data-i18n="tele_sub">
+              Connect face-to-face with MBBS/MD doctors from your phone with instant digital prescription.
+            </p>
+
+            <div class="bg-slate-900 rounded-2xl p-4 text-white mb-6 flex items-center gap-3">
+              <div class="w-14 h-14 rounded-xl overflow-hidden border-2 border-emerald-400 flex-shrink-0">
+                <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=300&q=80" alt="Doctor" class="w-full h-full object-cover">
+              </div>
+              <div>
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-rose-500 animate-ping"></span>
+                  <span class="text-[11px] font-bold text-rose-400">Dr. Ananya Sharma (MBBS, MD)</span>
+                </div>
+                <p class="text-[11px] text-slate-400">Ayushman Telehealth Network • Available Online</p>
+              </div>
+            </div>
+          </div>
+
+          <button onclick="openTeleconsultModal()" class="w-full py-3.5 bg-purple-600 hover:bg-purple-700 text-white font-extrabold text-sm rounded-xl shadow-lg transition active:scale-95 flex items-center justify-center gap-2">
+            <span>Start Video Call Demo</span>
+          </button>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       FEATURE 7: ASHA WORKER CONNECT (आशा कार्यकर्ता)
+       ====================================================================== -->
+  <section id="asha-worker-section" class="py-14 bg-gradient-to-r from-amber-50/70 via-white to-orange-50/40 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-2xl bg-amber-500 text-white flex items-center justify-center text-2xl shadow-md">
+            👩‍⚕️
+          </div>
+          <div>
+            <h3 class="text-2xl sm:text-3xl font-black text-slate-900" data-i18n="asha_title">
+              ASHA Worker Connect (आशा कार्यकर्ता)
+            </h3>
+            <p class="text-slate-600 text-sm" data-i18n="asha_sub">
+              Your village healthcare worker is always here for vaccinations, maternity care, and BP checks.
+            </p>
+          </div>
+        </div>
+
+        <button onclick="simulateAshaCall()" class="listen-chip flex items-center gap-1.5 text-xs font-bold bg-white text-amber-800 px-3.5 py-1.5 rounded-full border border-amber-300 shadow-sm">
+          <span>📞 Call Nearest Worker</span>
+        </button>
+      </div>
+
+      <!-- Home Visit Success Notification -->
+      <div id="asha-home-visit-alert" class="hidden mb-6 p-4 rounded-2xl bg-emerald-600 text-white shadow-xl flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <span class="text-2xl">✅</span>
+          <div>
+            <div class="font-extrabold text-sm sm:text-base">Home Visit Request Registered!</div>
+            <div class="text-xs text-emerald-100">ASHA Didi has been notified with your GPS location. Expected arrival within 30 minutes.</div>
+          </div>
+        </div>
+        <button onclick="document.getElementById('asha-home-visit-alert').classList.add('hidden')" class="text-xs bg-emerald-800 hover:bg-emerald-900 px-3 py-1 rounded-lg">✕ Close</button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        
+        <div class="lg:col-span-6 space-y-4">
+          <label class="block text-xs font-bold text-slate-700 uppercase">
+            Select Your Village / Panchayat (अपना गांव चुनें):
+          </label>
+          <div class="relative">
+            <select id="asha-location-select" onchange="changeAshaLocation(this)" class="w-full bg-white border-2 border-amber-300 text-slate-800 font-bold px-4 py-3 rounded-xl shadow-sm focus:border-amber-500 outline-none text-sm">
+              <option value="rampur">📍 Gram Rampur (Ward 3) - Rampur</option>
+              <option value="sundarnagar">📍 Sundarnagar Panchayat</option>
+              <option value="kalyanpur">📍 Kalyanpur Primary School</option>
+            </select>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2 text-xs text-slate-700">
+            <div class="bg-white p-2.5 rounded-xl border border-amber-100 shadow-xs flex items-center gap-2">
+              <span>💉</span>
+              <span>Child Vaccination</span>
+            </div>
+            <div class="bg-white p-2.5 rounded-xl border border-amber-100 shadow-xs flex items-center gap-2">
+              <span>🤰</span>
+              <span>Maternal Healthcare</span>
+            </div>
+            <div class="bg-white p-2.5 rounded-xl border border-amber-100 shadow-xs flex items-center gap-2">
+              <span>🩺</span>
+              <span>BP & Sugar Testing</span>
+            </div>
+            <div class="bg-white p-2.5 rounded-xl border border-amber-100 shadow-xs flex items-center gap-2">
+              <span>💊</span>
+              <span>Free Iron & ORS</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <div class="bg-white rounded-2xl p-5 border-2 border-amber-300 shadow-lg relative">
+            <div class="flex items-center gap-4 mb-4">
+              <img id="asha-avatar" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=300&q=80" alt="ASHA Worker" class="w-16 h-16 rounded-xl object-cover border-2 border-amber-400">
+              <div>
+                <h4 id="asha-name" class="text-lg font-black text-slate-900">सुनीता देवी (Sunita Devi)</h4>
+                <div id="asha-id" class="text-xs font-mono font-bold text-amber-700">ID: ASHA-UP-4091</div>
+                <div id="asha-village" class="text-xs text-slate-600">Gram Rampur (Ward 3)</div>
+                <div class="flex items-center gap-2 mt-1 text-[11px]">
+                  <span id="asha-exp" class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded">9 Yrs Experience</span>
+                  <span id="asha-distance" class="text-emerald-600 font-bold">0.8 km away</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5 pt-3 border-t border-slate-100">
+              <button onclick="simulateAshaCall()" class="py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs rounded-xl flex items-center justify-center gap-1.5 transition">
+                <span>📞 Call ASHA Didi</span>
+              </button>
+              <button onclick="requestAshaHomeVisit()" class="py-2.5 bg-amber-500 hover:bg-amber-600 text-white font-extrabold text-xs rounded-xl flex items-center justify-center gap-1.5 transition">
+                <span>🏠 Request Visit</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       FEATURE 7: LOW COST GENERIC MEDICINES & JAN AUSHADHI
+       ====================================================================== -->
+  <section id="telemedicine-section" class="py-14 bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="bg-emerald-50/50 rounded-3xl p-6 sm:p-8 border-2 border-emerald-200">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div class="flex items-center gap-2">
+            <span class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center text-xl">
+              💊
+            </span>
+            <div>
+              <h3 class="text-xl sm:text-2xl font-black text-slate-900" data-i18n="med_title">
+                Low Cost Generic Medicines (Jan Aushadhi)
+              </h3>
+              <p class="text-xs text-slate-500" data-i18n="med_sub">
+                Save up to 70% to 80% on certified generic medicines compared to retail brands.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mb-4">
+          <input 
+            type="text" 
+            id="med-search-input" 
+            placeholder="Search medicine or symptoms (e.g. Paracetamol, Fever, Cold)..." 
+            oninput="filterMedicineList()"
+            class="w-full bg-white border border-slate-300 rounded-xl px-4 py-2 text-sm outline-none focus:border-emerald-500"
+          >
+        </div>
+
+        <div id="med-results-list" class="space-y-2"></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       FOOTER
+       ====================================================================== -->
+  <footer class="bg-slate-900 text-white mt-auto border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-6 text-xs">
+        <div>
+          <div class="text-xl font-black text-white mb-2">SehatKosh (सेहत कोष)</div>
+          <p class="text-slate-400">
+            Accessible public health platform with AI triage, ABHA records, and Mobile Medical Van IVR.
+          </p>
+          <div class="text-rose-400 font-bold mt-2">Demo IVR Helpline: 9456678508</div>
+        </div>
+        <div>
+          <h4 class="font-bold text-slate-300 uppercase mb-2">Services</h4>
+          <ul class="space-y-1.5 text-slate-400">
+            <li><a href="#report-scan-section" class="hover:text-white">Report Scan AI</a></li>
+            <li><a href="#van-section" class="hover:text-white">Mobile Medical Van (IVR)</a></li>
+            <li><a href="#abha-section" class="hover:text-white">ABHA Health Account</a></li>
+            <li><a href="#zakham-scan-section" class="hover:text-white">Wound Scan AI</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-bold text-slate-300 uppercase mb-2">Languages</h4>
+          <div class="flex gap-2 flex-wrap">
+            <button onclick="switchLanguage('en')" class="px-2 py-1 bg-slate-800 rounded hover:bg-slate-700">English</button>
+            <button onclick="switchLanguage('hi')" class="px-2 py-1 bg-slate-800 rounded hover:bg-slate-700">हिंदी</button>
+            <button onclick="switchLanguage('pa')" class="px-2 py-1 bg-slate-800 rounded hover:bg-slate-700">ਪੰਜਾਬੀ</button>
+            <button onclick="switchLanguage('ta')" class="px-2 py-1 bg-slate-800 rounded hover:bg-slate-700">தமிழ்</button>
+          </div>
+        </div>
+        <div>
+          <h4 class="font-bold text-slate-300 uppercase mb-2">Emergency</h4>
+          <div class="space-y-1 text-slate-400">
+            <div>Ambulance: 108</div>
+            <div>Health Advice: 104</div>
+            <div>Medical Van IVR: 9456678508</div>
+          </div>
+        </div>
+      </div>
+      <div class="border-t border-slate-800 mt-8 pt-4 text-center text-slate-500 text-[11px]">
+        © 2026 SehatKosh. Ayushman Bharat Digital Mission (ABDM) Compatible. All Rights Reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       MODAL 1: IVR SYSTEM & MOBILE MEDICAL VAN (Demo: 9456678508)
+       ====================================================================== -->
+  <div id="ivr-modal" class="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md hidden flex items-center justify-center p-4">
+    <div class="bg-slate-900 border-2 border-rose-500/60 text-white rounded-3xl max-w-md w-full p-6 shadow-2xl relative">
+      
+      <button onclick="closeIvrModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-xl font-bold">
+        ✕
+      </button>
+
+      <!-- Idle state before call -->
+      <div id="ivr-call-idle" class="text-center">
+        <div class="w-16 h-16 rounded-full bg-rose-600/30 text-rose-400 mx-auto flex items-center justify-center text-3xl mb-3 border-2 border-rose-500">
+          📞
+        </div>
+        <div class="text-xs text-rose-400 font-bold uppercase tracking-wider">Mobile Medical Van IVR</div>
+        <h3 class="text-2xl font-black text-white mt-1">Demo Hotline: 9456678508</h3>
+        <p class="text-xs text-slate-400 mt-1 mb-5">
+          Tap the button below to simulate dialing the 24x7 voice helpline.
+        </p>
+        <button onclick="startIvrCall()" class="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold rounded-xl text-sm transition">
+          📞 Dial 9456678508 (Start Call)
+        </button>
+      </div>
+
+      <!-- Active IVR Call Screen with Interactive Keypad -->
+      <div id="ivr-active-call" class="hidden text-center space-y-4">
+        
+        <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-rose-500 animate-ping"></span>
+            <span class="text-xs font-bold text-rose-400">Connected: 9456678508</span>
+          </div>
+          <span id="ivr-call-timer" class="font-mono text-xs text-slate-300 font-bold">00:00</span>
+        </div>
+
+        <div class="bg-slate-800/80 p-3 rounded-xl border border-slate-700 text-xs text-slate-300">
+          <div class="text-emerald-400 font-bold mb-1">IVR Voice Prompt Playing:</div>
+          <p>"Press 1 for Clinic Visit Appointment Booking. Press 2 for Emergency Medical Van Dispatch."</p>
+          <div id="ivr-keypad-feedback" class="mt-2 text-xs font-mono font-bold text-amber-400">Waiting for DTMF key...</div>
+        </div>
+
+        <!-- Phone Keypad -->
+        <div class="grid grid-cols-3 gap-2 max-w-xs mx-auto">
+          <button onclick="pressIvrKey('1')" class="keypad-btn p-3 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-lg font-black shadow-md border border-emerald-400">
+            1 <span class="block text-[9px] font-normal text-emerald-100">Booking</span>
+          </button>
+          <button onclick="pressIvrKey('2')" class="keypad-btn p-3 bg-rose-600 hover:bg-rose-500 text-white rounded-xl text-lg font-black shadow-md border border-rose-400">
+            2 <span class="block text-[9px] font-normal text-rose-100">Emergency</span>
+          </button>
+          <button onclick="pressIvrKey('3')" class="keypad-btn p-3 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl text-lg font-bold">3</button>
+          <button onclick="pressIvrKey('4')" class="keypad-btn p-3 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl text-lg font-bold">4</button>
+          <button onclick="pressIvrKey('5')" class="keypad-btn p-3 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl text-lg font-bold">5</button>
+          <button onclick="pressIvrKey('6')" class="keypad-btn p-3 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl text-lg font-bold">6</button>
+          <button onclick="pressIvrKey('7')" class="keypad-btn p-3 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl text-lg font-bold">7</button>
+          <button onclick="pressIvrKey('8')" class="keypad-btn p-3 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl text-lg font-bold">8</button>
+          <button onclick="pressIvrKey('9')" class="keypad-btn p-3 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl text-lg font-bold">9</button>
+        </div>
+
+        <!-- Press 1: Clinic booking result -->
+        <div id="ivr-clinic-booking-card" class="hidden text-left bg-emerald-950/80 p-3.5 rounded-xl border border-emerald-500 text-xs">
+          <div class="font-bold text-emerald-400 mb-1">✅ Clinic Visit Slot Selected (Key 1)</div>
+          <p class="text-slate-300">Mobile Van scheduled for Gram Rampur on Wednesday at 10:00 AM. Token #MV-401 issued.</p>
+        </div>
+
+        <!-- Press 2: Emergency Van Live GPS Tracker result -->
+        <div id="ivr-emergency-dispatch-card" class="hidden text-left bg-slate-950 p-4 rounded-xl border-2 border-rose-500 text-xs space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-rose-400 flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-rose-500 animate-ping"></span>
+              EMERGENCY VAN DISPATCHED (Key 2)
+            </span>
+            <span class="font-mono text-emerald-400 font-bold">ETA: 11 Mins</span>
+          </div>
+
+          <div class="relative h-24 bg-slate-800 rounded-lg overflow-hidden flex items-center justify-center border border-slate-700">
+            <div class="radar-ping"></div>
+            <div class="z-10 text-center">
+              <span class="text-2xl">🚐</span>
+              <div class="text-[10px] text-slate-300 font-mono">Distance: 3.2 km (District Hospital Route)</div>
+            </div>
+          </div>
+
+          <div class="text-[11px] text-slate-300">
+            <div>Driver: <strong>Ramesh Kumar (+91 94566 78508)</strong></div>
+            <div>Onboard: <strong>Paramedic & ICU Oxygen Ready</strong></div>
+          </div>
+        </div>
+
+        <button onclick="endIvrCall()" class="w-full py-2.5 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-xl text-xs transition">
+          End Call (समाप्त करें)
+        </button>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL 2: ABHA (Ayushman Bharat Health Account) LOGIN & WALLET
+       ====================================================================== -->
+  <div id="abha-modal" class="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+      
+      <button onclick="closeAbhaModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 text-xl font-bold">
+        ✕
+      </button>
+
+      <!-- Step 1: Login Form -->
+      <div id="abha-login-step">
+        <div class="text-center mb-5">
+          <div class="w-14 h-14 rounded-full bg-indigo-100 text-indigo-700 mx-auto flex items-center justify-center text-2xl mb-2">
+            💳
+          </div>
+          <h3 class="text-xl font-black text-slate-900">ABHA Login (आयुष्मान भारत खाता)</h3>
+          <p class="text-xs text-slate-500">Login with your 14-digit ABHA Number or Mobile</p>
+        </div>
+
+        <div class="flex border-b border-slate-200 mb-4 text-xs font-bold">
+          <button id="abha-tab-number-btn" onclick="switchAbhaTab('number')" class="flex-1 py-2 border-b-2 border-emerald-600 text-emerald-700">
+            14-Digit ABHA Number
+          </button>
+          <button id="abha-tab-mobile-btn" onclick="switchAbhaTab('mobile')" class="flex-1 py-2 border-b-2 border-transparent text-slate-500 hover:text-slate-700">
+            Mobile Number
+          </button>
+        </div>
+
+        <div id="abha-number-input-group" class="mb-4">
+          <label class="block text-xs font-bold text-slate-700 mb-1">Enter 14-Digit ABHA ID:</label>
+          <input 
+            type="text" 
+            id="abha-number-input" 
+            placeholder="12-3456-7890-1234" 
+            maxlength="17" 
+            oninput="formatAbhaNumber(this)"
+            class="w-full font-mono text-base font-bold bg-slate-50 border-2 border-slate-300 rounded-xl px-3 py-2.5 outline-none focus:border-indigo-500"
+          >
+          <span class="text-[10px] text-slate-400">Format: XX-XXXX-XXXX-XXXX</span>
+        </div>
+
+        <div id="abha-mobile-input-group" class="mb-4 hidden">
+          <label class="block text-xs font-bold text-slate-700 mb-1">Enter Registered Mobile Number:</label>
+          <input 
+            type="tel" 
+            id="abha-mobile-input" 
+            placeholder="9876543210" 
+            maxlength="10"
+            class="w-full text-base font-bold bg-slate-50 border-2 border-slate-300 rounded-xl px-3 py-2.5 outline-none focus:border-indigo-500"
+          >
+        </div>
+
+        <button onclick="requestAbhaOtp()" class="w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm rounded-xl transition flex items-center justify-center gap-2">
+          <span>🔒 Send Verification OTP (ओटीपी भेजें)</span> ➔
+        </button>
+      </div>
+
+      <!-- Step 2: 6-Digit OTP Verification Screen -->
+      <div id="abha-otp-step" class="hidden space-y-4">
+        <div class="text-center">
+          <div class="w-12 h-12 rounded-full bg-emerald-100 text-emerald-700 mx-auto flex items-center justify-center text-xl mb-2">
+            🔐
+          </div>
+          <h3 class="text-lg font-black text-slate-900">ABDM Secure Verification</h3>
+          <p class="text-xs text-slate-500">
+            6-digit security OTP sent to <strong id="abha-otp-target-display">+91 98765-XXXXX</strong>
+          </p>
+        </div>
+
+        <!-- Demo OTP Helper Badge -->
+        <div id="abha-demo-otp-badge" class="bg-indigo-50 border border-indigo-200 text-indigo-900 p-2.5 rounded-xl text-xs flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="text-base">🔑</span>
+            <div>
+              <span class="font-bold">Demo OTP Code:</span>
+              <span id="abha-demo-otp-code" class="font-mono text-sm font-black tracking-widest text-indigo-700 ml-1">748219</span>
+            </div>
+          </div>
+          <button type="button" onclick="fillDemoAbhaOtp()" class="bg-indigo-600 hover:bg-indigo-700 text-white px-2 py-1 rounded-lg text-[10px] font-bold transition">
+            Auto-Fill
+          </button>
+        </div>
+
+        <!-- 6 Input Boxes -->
+        <div>
+          <label class="block text-xs font-bold text-slate-700 text-center mb-2">Enter 6-Digit OTP:</label>
+          <div class="flex justify-center gap-2">
+            <input type="text" id="abha-otp-1" maxlength="1" class="otp-box" oninput="handleOtpInput(this, 1, 'abha')" onkeydown="handleOtpKeydown(event, 1, 'abha')">
+            <input type="text" id="abha-otp-2" maxlength="1" class="otp-box" oninput="handleOtpInput(this, 2, 'abha')" onkeydown="handleOtpKeydown(event, 2, 'abha')">
+            <input type="text" id="abha-otp-3" maxlength="1" class="otp-box" oninput="handleOtpInput(this, 3, 'abha')" onkeydown="handleOtpKeydown(event, 3, 'abha')">
+            <input type="text" id="abha-otp-4" maxlength="1" class="otp-box" oninput="handleOtpInput(this, 4, 'abha')" onkeydown="handleOtpKeydown(event, 4, 'abha')">
+            <input type="text" id="abha-otp-5" maxlength="1" class="otp-box" oninput="handleOtpInput(this, 5, 'abha')" onkeydown="handleOtpKeydown(event, 5, 'abha')">
+            <input type="text" id="abha-otp-6" maxlength="1" class="otp-box" oninput="handleOtpInput(this, 6, 'abha')" onkeydown="handleOtpKeydown(event, 6, 'abha')">
+          </div>
+        </div>
+
+        <!-- Error Container -->
+        <div id="abha-otp-error" class="hidden text-rose-600 text-xs font-bold text-center bg-rose-50 p-2 rounded-lg border border-rose-200">
+          गलत OTP! कृपया 6-अंकीय सही OTP दर्ज करें।
+        </div>
+
+        <!-- Timer & Resend -->
+        <div class="flex items-center justify-between text-xs text-slate-500 pt-1">
+          <span>Resend OTP in: <strong id="abha-otp-timer" class="font-mono text-slate-800">00:30</strong></span>
+          <button id="abha-resend-otp-btn" onclick="resendAbhaOtp()" disabled class="text-indigo-600 hover:text-indigo-800 font-bold disabled:text-slate-400 disabled:cursor-not-allowed">
+            Resend OTP (पुनः भेजें)
+          </button>
+        </div>
+
+        <!-- Verify Button -->
+        <button id="abha-verify-btn" onclick="verifyAbhaOtp()" class="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm rounded-xl transition shadow-md">
+          Verify & Unlock Health Records (सत्यापित करें) ➔
+        </button>
+
+        <div class="text-center pt-1">
+          <button onclick="backToAbhaLogin()" class="text-xs text-slate-500 hover:text-slate-800 underline">
+            ← Change Number or ABHA ID
+          </button>
+        </div>
+      </div>
+
+      <!-- Step 3: Digital Health Wallet Display with Hospital Suggestions Tab -->
+      <div id="abha-wallet-step" class="hidden space-y-4">
+        
+        <div class="flex items-center justify-between border-b pb-2">
+          <div class="flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+            <span class="text-xs font-bold text-emerald-700">✓ ABHA Verified via ABDM Security</span>
+          </div>
+          <button onclick="backToAbhaLogin()" class="text-xs text-slate-500 hover:underline">Change Account</button>
+        </div>
+
+        <!-- Official Look Card with QR code -->
+        <div class="abha-card-gradient text-white p-5 rounded-2xl relative overflow-hidden shadow-lg">
+          <div class="flex justify-between items-start text-xs">
+            <span class="text-[10px] text-emerald-300 font-bold uppercase tracking-wider">ABDM National Health Card</span>
+            <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-400 px-2 py-0.5 rounded text-[10px] font-bold">Active & Verified</span>
+          </div>
+
+          <div class="my-3 flex items-center justify-between gap-3">
+            <div>
+              <div id="abha-disp-name" class="font-bold text-base text-white">Rajesh Kumar</div>
+              <div id="abha-disp-number" class="font-mono text-xs text-emerald-300 font-bold">91-4092-8812-4509</div>
+              <div id="abha-disp-address" class="text-[11px] text-slate-300">rajesh.kumar@abdm</div>
+              <div id="abha-disp-dob" class="text-[10px] text-slate-400 mt-1">Male | 12-Aug-1984</div>
+            </div>
+            <div id="abha-card-qr" class="w-16 h-16 bg-white rounded-lg p-1 flex items-center justify-center flex-shrink-0 shadow-md">
+              <svg class="w-full h-full text-slate-900" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M2 2h8v8H2V2zm2 2v4h4V4H4zm10-2h8v8h-8V2zm2 2v4h4V4h-4zM2 14h8v8H2v-8zm2 2v4h4v-4H4zm14 2h4v4h-4v-4zm-4-2h2v2h-2v-2zm2 2h2v2h-2v-2zm-2 2h2v2h-2v-2zm4-4h2v2h-2v-2zm2 2h2v2h-2v-2zm-6-2h2v2h-2v-2z"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tabs: Linked Records vs Empanelled Hospital Suggestions -->
+        <div class="flex border-b border-slate-200 text-xs font-bold">
+          <button id="abha-tab-records-btn" onclick="switchAbhaWalletTab('records')" class="flex-1 py-2 border-b-2 border-emerald-600 text-emerald-700">
+            📄 Linked Records (FHIR R4)
+          </button>
+          <button id="abha-tab-hospitals-btn" onclick="switchAbhaWalletTab('hospitals')" class="flex-1 py-2 border-b-2 border-transparent text-slate-500 hover:text-slate-700 flex items-center justify-center gap-1">
+            <span>🏥</span>
+            <span>Accepted Hospitals</span>
+            <span class="bg-indigo-100 text-indigo-700 text-[9px] px-1.5 py-0.2 rounded-full">New</span>
+          </button>
+        </div>
+
+        <!-- Tab 1: Records View -->
+        <div id="abha-wallet-records-view">
+          <div class="text-xs font-bold text-slate-700 uppercase mb-2">Hospital Records & Prescriptions:</div>
+          <div id="abha-records-list" class="space-y-2 max-h-56 overflow-y-auto pr-1"></div>
+        </div>
+
+        <!-- Tab 2: Hospital Suggestions View -->
+        <div id="abha-wallet-hospitals-view" class="hidden space-y-2">
+          <div class="flex items-center justify-between text-xs font-bold text-slate-700 mb-1">
+            <span>Verified Hospitals Accepting ABHA:</span>
+            <button onclick="openAbhaHospitalsModal()" class="text-indigo-600 hover:underline text-[11px]">View All 12+ ➔</button>
+          </div>
+          <div id="abha-wallet-hospitals-container" class="space-y-2 max-h-56 overflow-y-auto pr-1">
+            <!-- Dynamically populated via JS -->
+          </div>
+        </div>
+
+        <button onclick="closeAbhaModal()" class="w-full py-2.5 bg-slate-900 text-white text-xs font-bold rounded-xl hover:bg-slate-800 transition">
+          Close ABHA Wallet
+        </button>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL 3: OFFLINE EMERGENCY HEALTH HUB MODAL
+       ====================================================================== -->
+  <div id="offline-emergency-modal" class="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+      
+      <button onclick="closeOfflineEmergencyModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 text-xl font-bold">
+        ✕
+      </button>
+
+      <div class="text-center mb-4">
+        <span class="text-3xl">📶</span>
+        <h3 class="text-xl font-black text-slate-900 mt-1">Offline Emergency Health Hub</h3>
+        <p class="text-xs text-slate-500">These services work without internet via local cellular calls & cached guides.</p>
+      </div>
+
+      <!-- Quick Emergency Call Buttons -->
+      <div class="grid grid-cols-3 gap-2 mb-4">
+        <a href="tel:108" class="p-3 bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-center block shadow">
+          <span class="block text-xl">🚑</span>
+          <span class="text-xs font-black">Call 108</span>
+          <span class="block text-[9px] text-rose-200">Ambulance</span>
+        </a>
+        <a href="tel:104" class="p-3 bg-teal-600 hover:bg-teal-700 text-white rounded-xl text-center block shadow">
+          <span class="block text-xl">🩺</span>
+          <span class="text-xs font-black">Call 104</span>
+          <span class="block text-[9px] text-teal-200">Health Advice</span>
+        </a>
+        <a href="tel:9456678508" class="p-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-center block shadow">
+          <span class="block text-xl">🚐</span>
+          <span class="text-xs font-black">9456678508</span>
+          <span class="block text-[9px] text-indigo-200">Medical Van</span>
+        </a>
+      </div>
+
+      <!-- Cached Offline Guides -->
+      <div class="space-y-2 text-xs">
+        <div class="font-bold text-slate-700 uppercase">Cached Offline First-Aid Guides:</div>
+        
+        <details class="bg-slate-50 p-2.5 rounded-xl border border-slate-200 cursor-pointer">
+          <summary class="font-bold text-slate-800">Heart Attack / CPR Steps (दिल का दौरा)</summary>
+          <p class="mt-2 text-slate-600 text-[11px] leading-relaxed">
+            1. Tap shoulders and shout.<br>
+            2. Call 108 immediately.<br>
+            3. Push hard & fast in center of chest (100-120 beats per minute) until medical help arrives.
+          </p>
+        </details>
+
+        <details class="bg-slate-50 p-2.5 rounded-xl border border-slate-200 cursor-pointer">
+          <summary class="font-bold text-slate-800">Snake Bite First Aid (सांप का काटना)</summary>
+          <p class="mt-2 text-slate-600 text-[11px] leading-relaxed">
+            1. Keep patient calm; do NOT cut wound or suck venom.<br>
+            2. Remove tight rings/watches.<br>
+            3. Rush immediately to Primary Health Centre for Anti-Snake Venom.
+          </p>
+        </details>
+
+        <details class="bg-slate-50 p-2.5 rounded-xl border border-slate-200 cursor-pointer">
+          <summary class="font-bold text-slate-800">Severe Bleeding (गहरा घाव / खून बहना)</summary>
+          <p class="mt-2 text-slate-600 text-[11px] leading-relaxed">
+            1. Apply direct, firm pressure with a clean cloth.<br>
+            2. Elevate injured part above the heart.<br>
+            3. Do not remove embedded objects.
+          </p>
+        </details>
+      </div>
+
+      <button onclick="closeOfflineEmergencyModal()" class="w-full mt-4 py-2.5 bg-slate-900 text-white text-xs font-bold rounded-xl">
+        Close Emergency Hub
+      </button>
+
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL 4: APPOINTMENT BOOKING WITH BIOMETRIC & SMS
+       ====================================================================== -->
+  <div id="appointment-modal" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-xl w-full p-6 shadow-2xl relative max-h-[92vh] overflow-y-auto">
+      
+      <button onclick="closeAppointmentModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 text-xl font-bold">
+        ✕
+      </button>
+
+      <div id="appointment-form-step">
+        <div class="flex items-center gap-2 mb-4">
+          <span class="w-10 h-10 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center text-xl">📅</span>
+          <div>
+            <h3 class="text-xl font-black text-slate-900">Book Doctor Appointment</h3>
+            <p class="text-xs text-slate-500">Queue token with SMS reminder & biometric authentication</p>
+          </div>
+        </div>
+
+        <form onsubmit="confirmAppointment(event)" class="space-y-4 text-xs">
+          <div>
+            <label class="block font-bold text-slate-700 uppercase mb-1">Select Specialty:</label>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" onclick="selectSpecialtyChip(this, 'General Physician')" class="specialty-chip p-2.5 rounded-xl border border-emerald-500 bg-emerald-50 ring-2 ring-emerald-500 font-bold text-left">🩺 General Physician</button>
+              <button type="button" onclick="selectSpecialtyChip(this, 'Gynecologist')" class="specialty-chip p-2.5 rounded-xl border border-slate-200 font-bold text-left">👩‍🍼 Gynecologist</button>
+              <button type="button" onclick="selectSpecialtyChip(this, 'Pediatrician')" class="specialty-chip p-2.5 rounded-xl border border-slate-200 font-bold text-left">👶 Pediatrician</button>
+              <button type="button" onclick="selectSpecialtyChip(this, 'Ayush')" class="specialty-chip p-2.5 rounded-xl border border-slate-200 font-bold text-left">🌿 Ayush / Natural</button>
+            </div>
+          </div>
+
+          <div>
+            <label class="block font-bold text-slate-700 uppercase mb-1">Select Date & Time:</label>
+            <div class="flex gap-2 mb-2">
+              <button type="button" onclick="selectDateChip(this, 'Today')" class="date-chip flex-1 py-1.5 rounded-lg bg-emerald-600 text-white font-bold">Today</button>
+              <button type="button" onclick="selectDateChip(this, 'Tomorrow')" class="date-chip flex-1 py-1.5 rounded-lg bg-slate-100 text-slate-700 font-bold">Tomorrow</button>
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" onclick="selectSlotChip(this, '10:30 AM')" class="slot-chip py-1.5 rounded-lg bg-emerald-600 text-white font-bold">10:30 AM</button>
+              <button type="button" onclick="selectSlotChip(this, '02:00 PM')" class="slot-chip py-1.5 rounded-lg bg-slate-100 text-slate-700 font-bold">02:00 PM</button>
+              <button type="button" onclick="selectSlotChip(this, '05:30 PM')" class="slot-chip py-1.5 rounded-lg bg-slate-100 text-slate-700 font-bold">05:30 PM</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">Patient Name:</label>
+              <input type="text" id="patient-name-input" required placeholder="e.g. Ramesh Kumar" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 outline-none">
+            </div>
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">Mobile Number (For SMS):</label>
+              <input type="tel" id="patient-phone-input" required placeholder="9876543210" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 outline-none">
+            </div>
+          </div>
+
+          <!-- Biometric Aadhaar Fingerprint Button -->
+          <div class="p-3 bg-slate-50 rounded-xl border border-slate-200 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span id="biometric-icon" class="text-2xl cursor-pointer" onclick="toggleBiometricVerification()">👆</span>
+              <div>
+                <div class="font-bold text-slate-800" id="biometric-status-text">Aadhaar Fingerprint Verification</div>
+                <div class="text-[10px] text-slate-400">Tap icon to verify via biometric sensor</div>
+              </div>
+            </div>
+            <button type="button" onclick="toggleBiometricVerification()" class="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 text-white text-[10px] font-bold rounded-lg">
+              Verify
+            </button>
+          </div>
+
+          <button type="submit" class="w-full py-3 bg-teal-600 hover:bg-teal-700 text-white font-black text-sm rounded-xl shadow-lg transition">
+            Confirm Booking & Send SMS ➔
+          </button>
+        </form>
+      </div>
+
+      <!-- Confirmation Ticket Pass -->
+      <div id="appointment-success-step" class="hidden text-center space-y-3">
+        <span class="text-4xl">🎫</span>
+        <h3 class="text-xl font-black text-slate-900">Appointment Confirmed!</h3>
+        <p class="text-xs text-slate-500">Confirmation SMS sent to your mobile with 2-hour reminder.</p>
+
+        <div class="bg-gradient-to-br from-teal-50 to-emerald-50 border-2 border-dashed border-teal-400 p-4 rounded-2xl text-left space-y-1.5 text-xs">
+          <div class="flex justify-between items-center border-b border-teal-200 pb-1.5">
+            <span class="text-teal-800 font-bold uppercase">Token Pass</span>
+            <span id="ticket-token" class="text-lg font-black text-teal-700">SK-9042</span>
+          </div>
+          <div>Patient: <strong id="ticket-patient"></strong></div>
+          <div>Department: <strong id="ticket-specialty"></strong></div>
+          <div>Slot: <strong id="ticket-time" class="text-teal-800"></strong></div>
+          <div>Phone: <strong id="ticket-phone"></strong></div>
+          <div id="ticket-biometric-badge" class="text-[11px] font-bold text-emerald-700 pt-1">
+            ✓ Biometrically Verified via Aadhaar Fingerprint
+          </div>
+        </div>
+
+        <button onclick="closeAppointmentModal()" class="w-full py-2.5 bg-slate-900 text-white text-xs font-bold rounded-xl">
+          Close Ticket
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL 5: TELECONSULTATION LIVE VIDEO CALL
+       ====================================================================== -->
+  <div id="teleconsult-modal" class="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md hidden flex items-center justify-center p-3">
+    <div class="bg-slate-900 border-2 border-slate-700 text-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl flex flex-col h-[540px]">
+      
+      <div class="p-3.5 bg-slate-950 border-b border-slate-800 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-rose-500 animate-ping"></span>
+          <span class="text-xs font-bold text-white">Dr. Ananya Sharma (MBBS, MD)</span>
+          <span id="telecall-timer" class="font-mono text-xs bg-slate-800 px-2 py-0.5 rounded text-white ml-2">00:00</span>
+        </div>
+        <button onclick="closeTeleconsultModal()" class="text-slate-400 hover:text-white font-bold">✕</button>
+      </div>
+
+      <div class="flex-1 relative bg-slate-950 flex items-center justify-center overflow-hidden">
+        <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=800&q=80" alt="Doctor" class="w-full h-full object-cover">
+        
+        <div id="telecall-user-thumb" class="absolute bottom-4 right-4 w-24 h-32 rounded-xl overflow-hidden border-2 border-emerald-400 shadow-xl bg-slate-800">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80" alt="Patient" class="w-full h-full object-cover">
+        </div>
+
+        <!-- Slide up prescription drawer -->
+        <div id="prescription-demo-drawer" class="absolute inset-x-0 bottom-0 bg-white text-slate-900 p-4 rounded-t-3xl shadow-2xl transition-transform duration-300 transform translate-y-full border-t-4 border-emerald-500">
+          <div class="flex justify-between items-center mb-2">
+            <span class="text-xs font-bold text-emerald-800 uppercase">Digital Prescription</span>
+            <button onclick="closePrescriptionDemo()" class="text-xs font-bold text-slate-500">✕ Close</button>
+          </div>
+          <div class="text-xs space-y-1 mb-3">
+            <div>1. Tab. Paracetamol 650mg - Twice daily after meals</div>
+            <div>2. Ointment Neosporin - Apply on wound twice daily</div>
+          </div>
+          <button onclick="alert('Digital prescription downloaded as PDF!')" class="w-full py-1.5 bg-emerald-600 text-white rounded-lg text-xs font-bold">
+            Download PDF
+          </button>
+        </div>
+      </div>
+
+      <div class="p-3 bg-slate-950 border-t border-slate-800 flex items-center justify-center gap-3">
+        <button id="telecall-mute-btn" onclick="toggleMuteCall()" class="w-10 h-10 rounded-full bg-slate-700 text-white flex items-center justify-center text-sm">🎤</button>
+        <button onclick="toggleVideoCall()" class="w-10 h-10 rounded-full bg-slate-700 text-white flex items-center justify-center text-sm">📹</button>
+        <button onclick="showDigitalPrescriptionDemo()" class="px-3 py-2 bg-emerald-600 text-white text-xs font-bold rounded-full">📋 View Prescription</button>
+        <button onclick="closeTeleconsultModal()" class="w-10 h-10 rounded-full bg-rose-600 text-white flex items-center justify-center text-sm">📞</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL 6: REGISTRATION MODAL ("Humse Jude")
+       ====================================================================== -->
+  <div id="registration-modal" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl relative">
+      <button onclick="closeRegistrationModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 text-xl font-bold">✕</button>
+
+      <div id="reg-step-1" class="text-center space-y-3">
+        <span class="text-3xl">🤝</span>
+        <h3 class="text-xl font-black text-slate-900" data-i18n="humse_jude_title">Join Us</h3>
+        <p class="text-xs text-slate-500">Enter your 10-digit mobile number</p>
+        <input type="tel" id="reg-phone-input" maxlength="10" placeholder="9876543210" class="w-full text-center font-bold text-lg bg-slate-50 border-2 border-slate-300 rounded-xl py-2 outline-none">
+        <button onclick="requestRegOtp()" class="w-full py-2.5 bg-emerald-600 text-white font-bold text-xs rounded-xl">Send OTP ➔</button>
+      </div>
+
+      <div id="reg-step-2" class="hidden text-center space-y-3">
+        <h3 class="text-lg font-black text-slate-900">Enter 4-Digit Code</h3>
+        <p class="text-xs text-slate-500">Code sent to <span id="display-reg-phone" class="font-bold text-emerald-700"></span></p>
+        <div class="flex justify-center gap-2">
+          <input type="text" value="4" class="w-10 h-12 text-center font-bold text-xl border rounded-lg bg-slate-50">
+          <input type="text" value="0" class="w-10 h-12 text-center font-bold text-xl border rounded-lg bg-slate-50">
+          <input type="text" value="9" class="w-10 h-12 text-center font-bold text-xl border rounded-lg bg-slate-50">
+          <input type="text" value="2" class="w-10 h-12 text-center font-bold text-xl border rounded-lg bg-slate-50">
+        </div>
+        <button onclick="verifyRegOtp()" class="w-full py-2.5 bg-emerald-600 text-white font-bold text-xs rounded-xl">Verify & Create Card</button>
+      </div>
+
+      <div id="reg-step-3" class="hidden text-center space-y-3">
+        <span class="text-3xl">🎉</span>
+        <h3 class="text-lg font-black text-slate-900">Registration Complete!</h3>
+        <div class="bg-gradient-to-tr from-emerald-800 to-teal-700 text-white p-4 rounded-xl text-left text-xs space-y-1">
+          <div class="text-[10px] text-emerald-300">Digital Sehat Card</div>
+          <div class="font-bold text-sm">SehatKosh Citizen</div>
+          <div class="font-mono text-emerald-200">ID: <span id="reg-card-id"></span></div>
+          <div>Phone: <span id="reg-card-phone"></span></div>
+        </div>
+        <button onclick="closeRegistrationModal()" class="w-full py-2 bg-slate-900 text-white text-xs font-bold rounded-xl">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL 7: VOICE NAVIGATOR
+       ====================================================================== -->
+  <div id="voice-navigator-modal" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md hidden flex items-center justify-center p-4">
+    <div class="bg-slate-900 border-2 border-emerald-500/50 text-white rounded-3xl max-w-md w-full p-6 text-center relative">
+      <button onclick="closeVoiceNavigatorModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-xl font-bold">✕</button>
+      
+      <div onclick="startListening()" class="w-16 h-16 rounded-full bg-emerald-600/30 border-2 border-emerald-400 flex items-center justify-center mx-auto mb-3 cursor-pointer">
+        <span class="text-2xl">🎙️</span>
+      </div>
+
+      <h3 class="text-xl font-black text-white">Voice Assistant</h3>
+      <p id="voice-modal-status" class="text-xs text-emerald-400 font-semibold mb-4">Tap mic and speak</p>
+
+      <div class="space-y-1.5 text-left text-xs">
+        <div class="text-[11px] text-slate-400 font-bold mb-1">Or click a sample voice query:</div>
+        <button onclick="handleVoiceCommand('report scan')" class="w-full p-2 bg-slate-800 rounded text-slate-200 hover:bg-slate-700">📋 "Explain my blood test report"</button>
+        <button onclick="handleVoiceCommand('mobile van 94566')" class="w-full p-2 bg-slate-800 rounded text-slate-200 hover:bg-slate-700">🚐 "Call Mobile Medical Van 9456678508"</button>
+        <button onclick="handleVoiceCommand('abha account')" class="w-full p-2 bg-slate-800 rounded text-slate-200 hover:bg-slate-700">💳 "Open my ABHA Health Card"</button>
+        <button onclick="handleVoiceCommand('doctor appointment')" class="w-full p-2 bg-slate-800 rounded text-slate-200 hover:bg-slate-700">🩺 "Book doctor appointment"</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL 8: 36+ MULTILINGUAL LANGUAGE SELECTOR MODAL
+       ====================================================================== -->
+  <div id="language-modal" class="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full p-6 shadow-2xl relative max-h-[90vh] flex flex-col">
+      
+      <div class="flex items-center justify-between pb-3 border-b border-slate-200">
+        <div class="flex items-center gap-2.5">
+          <span class="text-2xl">🌐</span>
+          <div>
+            <h3 class="text-lg font-black text-slate-900">Choose Language / अपनी भाषा चुनें</h3>
+            <p class="text-xs text-slate-500">36+ Scheduled Indian Languages, Regional Dialects & Global Tongues</p>
+          </div>
+        </div>
+        <button onclick="closeLanguageModal()" class="text-slate-400 hover:text-slate-700 text-xl font-bold p-1">
+          ✕
+        </button>
+      </div>
+
+      <!-- Search & Region Filters -->
+      <div class="py-3 space-y-2 border-b border-slate-100">
+        <div class="relative">
+          <input 
+            type="text" 
+            id="language-search-input" 
+            placeholder="Search language, e.g. Hindi, Bhojpuri, Tamil, Bengali..." 
+            oninput="filterLanguages(this.value)"
+            class="w-full bg-slate-50 border border-slate-300 rounded-xl pl-9 pr-4 py-2 text-xs font-semibold focus:border-emerald-500 outline-none"
+          >
+          <span class="absolute left-3 top-2.5 text-slate-400 text-xs">🔍</span>
+        </div>
+
+        <div class="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none text-[11px] font-bold">
+          <button id="lang-tab-all" onclick="filterLangRegion('all')" class="px-2.5 py-1 rounded-full bg-emerald-600 text-white border border-emerald-600">All (36)</button>
+          <button id="lang-tab-scheduled" onclick="filterLangRegion('scheduled')" class="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300">22 Indian Scheduled</button>
+          <button id="lang-tab-regional" onclick="filterLangRegion('regional')" class="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300">Regional Dialects (Bhojpuri, etc.)</button>
+          <button id="lang-tab-global" onclick="filterLangRegion('global')" class="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300">Global (10)</button>
+        </div>
+      </div>
+
+      <!-- Language Cards Grid -->
+      <div id="language-grid-container" class="flex-1 overflow-y-auto py-3 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2 pr-1">
+        <!-- Dynamically rendered via JS -->
+      </div>
+
+      <div class="pt-3 border-t border-slate-200 flex items-center justify-between text-xs text-slate-500">
+        <span>Can't read? Tap any language card to preview.</span>
+        <button onclick="closeLanguageModal()" class="px-4 py-1.5 bg-slate-900 text-white rounded-xl font-bold">Close</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL 9: ABHA EMPANELLED HOSPITALS SUGGESTION DIRECTORY
+       ====================================================================== -->
+  <div id="abha-hospitals-modal" class="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-3xl w-full p-6 shadow-2xl relative max-h-[90vh] flex flex-col">
+      
+      <div class="flex items-center justify-between pb-3 border-b border-slate-200">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center text-xl font-black">
+            🏥
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h3 class="text-lg font-black text-slate-900">ABHA Accepted Hospitals Directory</h3>
+              <span class="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded-full border border-emerald-300">
+                100% ABDM Validated
+              </span>
+            </div>
+            <p class="text-xs text-slate-500">Verified hospitals where ABHA cards are accepted for direct paperless OPD registration.</p>
+          </div>
+        </div>
+        <button onclick="closeAbhaHospitalsModal()" class="text-slate-400 hover:text-slate-700 text-xl font-bold p-1">
+          ✕
+        </button>
+      </div>
+
+      <!-- Search & Filters -->
+      <div class="py-3 space-y-2 border-b border-slate-100">
+        <div class="relative">
+          <input 
+            type="text" 
+            id="abha-hospital-search" 
+            placeholder="Search by hospital name, city (e.g. AIIMS, Delhi, Lucknow, Varanasi, Chennai)..." 
+            oninput="filterAbhaHospitals(this.value)"
+            class="w-full bg-slate-50 border border-slate-300 rounded-xl pl-9 pr-4 py-2 text-xs font-semibold focus:border-indigo-500 outline-none"
+          >
+          <span class="absolute left-3 top-2.5 text-slate-400 text-xs">🔍</span>
+        </div>
+
+        <div class="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none text-[11px] font-bold">
+          <button id="hosp-filter-all" onclick="filterHospitalCategory('all')" class="px-2.5 py-1 rounded-full bg-indigo-600 text-white border border-indigo-600">All Hospitals</button>
+          <button id="hosp-filter-govt" onclick="filterHospitalCategory('govt')" class="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300">Govt Medical Colleges & AIIMS</button>
+          <button id="hosp-filter-private" onclick="filterHospitalCategory('private')" class="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300">Empanelled Private Partners</button>
+          <button id="hosp-filter-delhi" onclick="filterHospitalCategory('delhi')" class="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300">Delhi NCR</button>
+          <button id="hosp-filter-up" onclick="filterHospitalCategory('up')" class="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300">UP & Bihar</button>
+          <button id="hosp-filter-punjab" onclick="filterHospitalCategory('punjab')" class="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300">Punjab & North</button>
+          <button id="hosp-filter-south" onclick="filterHospitalCategory('south')" class="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300">South India</button>
+        </div>
+      </div>
+
+      <!-- Hospital Cards List -->
+      <div id="abha-hospitals-list-container" class="flex-1 overflow-y-auto py-3 space-y-2.5 pr-1">
+        <!-- Populated via JS -->
+      </div>
+
+      <div class="pt-3 border-t border-slate-200 flex items-center justify-between text-xs text-slate-600">
+        <span>💡 Scan QR at OPD counter or use SehatKosh to generate fast token.</span>
+        <button onclick="closeAbhaHospitalsModal()" class="px-4 py-1.5 bg-slate-900 text-white rounded-xl font-bold">Close Directory</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL 10: ASHA WORKER ADMINISTRATION PORTAL (Mobile + OTP Login & Dashboard)
+       ====================================================================== -->
+  <div id="asha-admin-modal" class="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md hidden flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white rounded-3xl max-w-4xl w-full p-5 sm:p-7 shadow-2xl relative max-h-[92vh] flex flex-col overflow-hidden">
+      
+      <button onclick="closeAshaAdminModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 text-xl font-bold z-10">
+        ✕
+      </button>
+
+      <!-- Step 1: Login with Mobile Number -->
+      <div id="asha-login-step" class="max-w-md mx-auto w-full py-6 space-y-4">
+        <div class="text-center">
+          <div class="w-16 h-16 rounded-2xl bg-amber-100 text-amber-800 mx-auto flex items-center justify-center text-3xl mb-3 shadow-inner">
+            🩺
+          </div>
+          <h3 class="text-2xl font-black text-slate-900">ASHA Worker Admin Portal</h3>
+          <p class="text-xs text-slate-500 mt-1">आशा स्वास्थ्य कार्यकर्ता एवं प्रशासन लॉगिन</p>
+          <p class="text-xs text-slate-600 max-w-xs mx-auto mt-2">
+            Sign in using your registered mobile number and secure OTP to monitor village patient health records, wound scans, and lab reports.
+          </p>
+        </div>
+
+        <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Assigned Primary Health Centre (PHC):</label>
+            <select id="asha-phc-select" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold outline-none focus:border-amber-500">
+              <option value="phc-rampur">Rampur Sub-Center (PHC Ward 3, UP)</option>
+              <option value="phc-fatehpur">Fatehpur Health Wellness Centre</option>
+              <option value="phc-bilaspur">Bilaspur Community Health Centre</option>
+              <option value="phc-kallakurichi">Kallakurichi Block Health Unit (TN)</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Registered Mobile Number:</label>
+            <div class="relative">
+              <span class="absolute left-3 top-2.5 font-bold text-slate-400 text-xs">+91</span>
+              <input 
+                type="tel" 
+                id="asha-mobile-input" 
+                placeholder="9876543210" 
+                maxlength="10" 
+                value="9876543210"
+                class="w-full bg-white border border-slate-300 rounded-xl pl-11 pr-3 py-2.5 text-sm font-bold outline-none focus:border-amber-500"
+              >
+            </div>
+            <span class="text-[10px] text-slate-400 mt-1 block">Default demo number: 9876543210</span>
+          </div>
+
+          <button onclick="requestAshaOtp()" class="w-full py-3 bg-gradient-to-r from-amber-600 to-amber-700 hover:from-amber-700 hover:to-amber-800 text-white font-extrabold text-sm rounded-xl transition shadow-md flex items-center justify-center gap-2">
+            <span>🔑 Send ASHA Login OTP (ओटीपी प्राप्त करें)</span> ➔
+          </button>
+        </div>
+      </div>
+
+      <!-- Step 2: 6-Digit OTP Verification Screen -->
+      <div id="asha-otp-step" class="hidden max-w-md mx-auto w-full py-6 space-y-4">
+        <div class="text-center">
+          <div class="w-14 h-14 rounded-full bg-amber-100 text-amber-800 mx-auto flex items-center justify-center text-2xl mb-2">
+            🔐
+          </div>
+          <h3 class="text-xl font-black text-slate-900">ASHA Verification Code</h3>
+          <p class="text-xs text-slate-500">
+            6-digit OTP sent to registered mobile <strong id="asha-otp-target-display">+91 98765-43210</strong>
+          </p>
+        </div>
+
+        <!-- Demo OTP Helper Badge -->
+        <div id="asha-demo-otp-badge" class="bg-amber-50 border border-amber-200 text-amber-900 p-2.5 rounded-xl text-xs flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="text-base">🔑</span>
+            <div>
+              <span class="font-bold">ASHA Demo OTP:</span>
+              <span id="asha-demo-otp-code" class="font-mono text-sm font-black tracking-widest text-amber-800 ml-1">482619</span>
+            </div>
+          </div>
+          <button type="button" onclick="fillDemoAshaOtp()" class="bg-amber-600 hover:bg-amber-700 text-white px-2.5 py-1 rounded-lg text-[10px] font-bold transition">
+            Auto-Fill
+          </button>
+        </div>
+
+        <!-- 6 OTP Boxes -->
+        <div>
+          <label class="block text-xs font-bold text-slate-700 text-center mb-2">Enter 6-Digit Security OTP:</label>
+          <div class="flex justify-center gap-2">
+            <input type="text" id="asha-otp-1" maxlength="1" class="otp-box" oninput="handleOtpInput(this, 1, 'asha')" onkeydown="handleOtpKeydown(event, 1, 'asha')">
+            <input type="text" id="asha-otp-2" maxlength="1" class="otp-box" oninput="handleOtpInput(this, 2, 'asha')" onkeydown="handleOtpKeydown(event, 2, 'asha')">
+            <input type="text" id="asha-otp-3" maxlength="1" class="otp-box" oninput="handleOtpInput(this, 3, 'asha')" onkeydown="handleOtpKeydown(event, 3, 'asha')">
+            <input type="text" id="asha-otp-4" maxlength="1" class="otp-box" oninput="handleOtpInput(this, 4, 'asha')" onkeydown="handleOtpKeydown(event, 4, 'asha')">
+            <input type="text" id="asha-otp-5" maxlength="1" class="otp-box" oninput="handleOtpInput(this, 5, 'asha')" onkeydown="handleOtpKeydown(event, 5, 'asha')">
+            <input type="text" id="asha-otp-6" maxlength="1" class="otp-box" oninput="handleOtpInput(this, 6, 'asha')" onkeydown="handleOtpKeydown(event, 6, 'asha')">
+          </div>
+        </div>
+
+        <!-- Error Container -->
+        <div id="asha-otp-error" class="hidden text-rose-600 text-xs font-bold text-center bg-rose-50 p-2 rounded-lg border border-rose-200">
+          गलत OTP! कृपया सही 6-अंकीय OTP दर्ज करें।
+        </div>
+
+        <!-- Timer & Resend -->
+        <div class="flex items-center justify-between text-xs text-slate-500 pt-1">
+          <span>Resend code in: <strong id="asha-otp-timer" class="font-mono text-slate-800">00:30</strong></span>
+          <button id="asha-resend-otp-btn" onclick="resendAshaOtp()" disabled class="text-amber-700 hover:text-amber-900 font-bold disabled:text-slate-400 disabled:cursor-not-allowed">
+            Resend OTP (पुनः भेजें)
+          </button>
+        </div>
+
+        <!-- Verify Button -->
+        <button id="asha-verify-btn" onclick="verifyAshaOtp()" class="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm rounded-xl transition shadow-md">
+          Verify & Open Village Dashboard ➔
+        </button>
+
+        <div class="text-center pt-1">
+          <button onclick="backToAshaLogin()" class="text-xs text-slate-500 hover:text-slate-800 underline">
+            ← Change Mobile Number
+          </button>
+        </div>
+      </div>
+
+      <!-- Step 3: Full Administration Dashboard -->
+      <div id="asha-dashboard-step" class="hidden flex-1 flex flex-col overflow-hidden">
+        
+        <!-- Dashboard Top Header Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-200">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-2xl bg-amber-500 text-white flex items-center justify-center text-xl font-bold shadow-md">
+              👩‍⚕️
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <span id="asha-disp-worker-name" class="font-black text-slate-900 text-base">Sunita Devi</span>
+                <span id="asha-disp-worker-id" class="text-[10px] bg-amber-100 text-amber-900 font-bold px-2 py-0.5 rounded-full border border-amber-300">ASHA-UP-4091</span>
+                <span class="text-[10px] bg-emerald-100 text-emerald-800 font-bold px-2 py-0.5 rounded-full flex items-center gap-1">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping"></span>
+                  Online Active
+                </span>
+              </div>
+              <p id="asha-disp-worker-phc" class="text-xs text-slate-500">Rampur Sub-Center • Ward 3 & 4 (Pop: 1,420)</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button onclick="openAddPatientModal()" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl transition flex items-center gap-1 shadow-sm">
+              <span>➕ Register Patient</span>
+            </button>
+            <button onclick="logoutAsha()" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl transition">
+              Logout
+            </button>
+          </div>
+        </div>
+
+        <!-- 5 KPI Summary Cards -->
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 py-3">
+          <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-200 text-center">
+            <div id="asha-stat-total-patients" class="text-xl font-black text-slate-900">24</div>
+            <div class="text-[10px] font-bold text-slate-500 uppercase">Village Patients</div>
+          </div>
+          <div class="bg-rose-50 p-2.5 rounded-xl border border-rose-200 text-center">
+            <div id="asha-stat-high-risk" class="text-xl font-black text-rose-700">3</div>
+            <div class="text-[10px] font-bold text-rose-600 uppercase">High-Risk Wounds</div>
+          </div>
+          <div class="bg-amber-50 p-2.5 rounded-xl border border-amber-200 text-center">
+            <div id="asha-stat-lab-alerts" class="text-xl font-black text-amber-700">4</div>
+            <div class="text-[10px] font-bold text-amber-700 uppercase">Lab Alerts</div>
+          </div>
+          <div class="bg-blue-50 p-2.5 rounded-xl border border-blue-200 text-center">
+            <div id="asha-stat-follow-ups" class="text-xl font-black text-blue-700">5</div>
+            <div class="text-[10px] font-bold text-blue-600 uppercase">Follow-ups Due</div>
+          </div>
+          <div class="bg-emerald-50 p-2.5 rounded-xl border border-emerald-200 text-center col-span-2 sm:col-span-1">
+            <div id="asha-stat-offline-sync" class="text-xl font-black text-emerald-700">Synced</div>
+            <div class="text-[10px] font-bold text-emerald-600 uppercase">IndexedDB Vault</div>
+          </div>
+        </div>
+
+        <!-- Search & Triage Controls -->
+        <div class="flex flex-wrap items-center justify-between gap-2 py-2 border-y border-slate-100">
+          <div class="relative flex-1 max-w-sm">
+            <input 
+              type="text" 
+              id="asha-patient-search" 
+              placeholder="Search patient name, ABHA ID, mobile..." 
+              oninput="filterAshaPatients()"
+              class="w-full bg-slate-50 border border-slate-300 rounded-xl pl-8 pr-3 py-1.5 text-xs font-semibold focus:border-amber-500 outline-none"
+            >
+            <span class="absolute left-2.5 top-2 text-slate-400 text-xs">🔍</span>
+          </div>
+
+          <div class="flex items-center gap-1.5 overflow-x-auto text-[11px] font-bold scrollbar-none">
+            <button id="asha-cat-all" onclick="filterAshaCategory('all')" class="px-2.5 py-1 rounded-full bg-slate-900 text-white">All Patients</button>
+            <button id="asha-cat-high-risk" onclick="filterAshaCategory('high-risk')" class="px-2.5 py-1 rounded-full bg-rose-100 hover:bg-rose-200 text-rose-800">High Risk (3)</button>
+            <button id="asha-cat-wounds" onclick="filterAshaCategory('wounds')" class="px-2.5 py-1 rounded-full bg-emerald-100 hover:bg-emerald-200 text-emerald-800">Wound Scans</button>
+            <button id="asha-cat-labs" onclick="filterAshaCategory('labs')" class="px-2.5 py-1 rounded-full bg-blue-100 hover:bg-blue-200 text-blue-800">Lab Reports</button>
+            <button id="asha-cat-followup" onclick="filterAshaCategory('followup')" class="px-2.5 py-1 rounded-full bg-amber-100 hover:bg-amber-200 text-amber-800">Follow-ups</button>
+          </div>
+        </div>
+
+        <!-- Master Patient Table -->
+        <div class="flex-1 overflow-y-auto mt-2 pr-1 border border-slate-200 rounded-xl">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-100 text-slate-600 font-bold sticky top-0 border-b border-slate-200">
+              <tr>
+                <th class="p-2.5">Patient & ABHA</th>
+                <th class="p-2.5">Ward / Contact</th>
+                <th class="p-2.5">Health Condition & AI Finding</th>
+                <th class="p-2.5 text-center">Triage Risk</th>
+                <th class="p-2.5">Last Checked</th>
+                <th class="p-2.5 text-center">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="asha-patients-table-body" class="divide-y divide-slate-100 font-medium">
+              <!-- Dynamically populated via JS -->
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL 11: PATIENT CASE FILE DETAILS & CLINICAL NOTES MODAL
+       ====================================================================== -->
+  <div id="asha-case-modal" class="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md hidden flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full p-6 shadow-2xl relative max-h-[92vh] flex flex-col overflow-y-auto space-y-4">
+      
+      <div class="flex items-center justify-between pb-2 border-b border-slate-200">
+        <div>
+          <span class="text-[10px] font-bold text-amber-700 uppercase">ASHA Village Patient Electronic Health Record</span>
+          <h3 id="case-patient-name" class="text-xl font-black text-slate-900">Ramesh Kumar (48 M)</h3>
+          <p id="case-patient-abha" class="font-mono text-xs text-indigo-700 font-bold">ABHA: 91-4092-8812-4509</p>
+        </div>
+        <button onclick="closePatientCaseModal()" class="text-slate-400 hover:text-slate-700 text-xl font-bold">
+          ✕
+        </button>
+      </div>
+
+      <!-- Vitals Strip -->
+      <div id="case-patient-vitals" class="grid grid-cols-4 gap-2 bg-slate-50 p-2.5 rounded-xl border border-slate-200 text-center text-xs">
+        <div><span class="text-slate-400 block text-[10px]">BP</span><strong class="text-slate-800">138/88 mmHg</strong></div>
+        <div><span class="text-slate-400 block text-[10px]">SpO2</span><strong class="text-slate-800">98%</strong></div>
+        <div><span class="text-slate-400 block text-[10px]">Pulse</span><strong class="text-slate-800">76 bpm</strong></div>
+        <div><span class="text-slate-400 block text-[10px]">Temp</span><strong class="text-slate-800">98.6°F</strong></div>
+      </div>
+
+      <!-- Uploaded Wound Scan Section -->
+      <div class="p-3 bg-emerald-50/60 rounded-xl border border-emerald-200">
+        <div class="flex items-center justify-between text-xs font-bold text-emerald-900 mb-2">
+          <span>🩹 Scanned Wound / Tissue Analysis:</span>
+          <span class="text-[10px] text-emerald-700">From Zakham AI Vault</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <img id="case-wound-img" src="https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?auto=format&fit=crop&w=200&q=80" alt="Wound" class="w-20 h-20 rounded-xl object-cover border border-emerald-300 shadow-sm flex-shrink-0">
+          <div id="case-wound-analysis" class="text-xs text-slate-700 leading-relaxed">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Uploaded Lab Report Section -->
+      <div class="p-3 bg-blue-50/60 rounded-xl border border-blue-200">
+        <div class="flex items-center justify-between text-xs font-bold text-blue-900 mb-2">
+          <span>📋 Lab Report Analysis:</span>
+          <span class="text-[10px] text-blue-700">From Report AI Vault</span>
+        </div>
+        <div id="case-report-summary" class="text-xs text-slate-700 leading-relaxed">
+          <!-- Populated via JS -->
+        </div>
+      </div>
+
+      <!-- ASHA Observation Notes Textarea -->
+      <div>
+        <label class="block text-xs font-bold text-slate-700 mb-1">
+          ✍️ ASHA Worker Field Observation Note (फील्ड निरीक्षण नोट):
+        </label>
+        <textarea 
+          id="asha-notes-textarea" 
+          rows="3" 
+          placeholder="Write follow-up notes, medicine compliance, dressing status..." 
+          class="w-full bg-slate-50 border border-slate-300 rounded-xl p-2.5 text-xs font-medium focus:border-amber-500 outline-none"
+        ></textarea>
+        <div class="flex justify-between items-center mt-1.5">
+          <span class="text-[10px] text-slate-400">Notes automatically save to local browser storage</span>
+          <button onclick="saveAshaPatientNotes()" class="px-3 py-1 bg-amber-600 hover:bg-amber-700 text-white rounded-lg text-xs font-bold transition">
+            💾 Save Observation Note
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Actions: Call, CHC Referral, Emergency Van -->
+      <div class="pt-2 border-t border-slate-200 flex flex-wrap gap-2">
+        <button onclick="referPatientToChc()" class="flex-1 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs rounded-xl transition">
+          🏥 Refer to CHC Doctor
+        </button>
+        <button onclick="dispatchVanForPatient()" class="flex-1 py-2 bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs rounded-xl transition">
+          🚐 Dispatch Emergency Van (9456678508)
+        </button>
+        <button onclick="closePatientCaseModal()" class="py-2 px-4 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-xl transition">
+          Back
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL 12: REGISTER NEW VILLAGE PATIENT (ASHA Form)
+       ====================================================================== -->
+  <div id="asha-add-patient-modal" class="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl relative">
+      
+      <div class="flex items-center justify-between pb-2 border-b border-slate-200 mb-3">
+        <h3 class="text-base font-black text-slate-900">Register New Village Patient</h3>
+        <button onclick="closeAddPatientModal()" class="text-slate-400 hover:text-slate-700 font-bold text-lg">✕</button>
+      </div>
+
+      <form onsubmit="submitNewVillagePatient(event)" class="space-y-3 text-xs">
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Full Name:</label>
+            <input type="text" id="new-patient-name" required placeholder="e.g. Meena Devi" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-2.5 py-1.5 outline-none">
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Age & Gender:</label>
+            <div class="flex gap-1">
+              <input type="number" id="new-patient-age" required placeholder="32" class="w-16 bg-slate-50 border border-slate-300 rounded-xl px-2 py-1.5 outline-none">
+              <select id="new-patient-gender" class="flex-1 bg-slate-50 border border-slate-300 rounded-xl px-2 py-1.5 outline-none font-bold">
+                <option value="Female">Female</option>
+                <option value="Male">Male</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Mobile Number:</label>
+            <input type="tel" id="new-patient-phone" required placeholder="9876543210" maxlength="10" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-2.5 py-1.5 outline-none">
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Village Ward:</label>
+            <input type="text" id="new-patient-ward" required value="Ward 3, Rampur" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-2.5 py-1.5 outline-none">
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">ABHA ID (Optional):</label>
+          <input type="text" id="new-patient-abha" placeholder="12-3456-7890-1234" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-2.5 py-1.5 font-mono outline-none">
+        </div>
+
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">Chief Health Complaint / Symptoms:</label>
+          <input type="text" id="new-patient-issue" required placeholder="e.g. Leg ulcer dressing, Fever, Hb test" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-2.5 py-1.5 outline-none">
+        </div>
+
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">Triage Risk Category:</label>
+          <select id="new-patient-risk" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-2.5 py-1.5 font-bold outline-none">
+            <option value="Normal">Normal (Routine Follow-up)</option>
+            <option value="Moderate">Moderate (Dressing / Medication Required)</option>
+            <option value="High">High Risk (Immediate Doctor Attention)</option>
+          </select>
+        </div>
+
+        <button type="submit" class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold rounded-xl transition shadow-md">
+          Save Patient to Village Registry ➔
+        </button>
+      </form>
+
+    </div>
+  </div>
+
+  <!-- FLOATING VOICE LAUNCHER -->
+  <button 
+    onclick="openVoiceNavigatorModal()" 
+    class="fixed bottom-6 right-6 z-40 bg-gradient-to-tr from-emerald-600 to-teal-500 hover:from-emerald-700 hover:to-teal-600 text-white p-3.5 rounded-full shadow-2xl border-2 border-white flex items-center justify-center group active:scale-95 transition"
+    title="Voice Assistant"
+  >
+    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"></path></svg>
+  </button>
+
+  <!-- Core Scripts -->
+  <script src="js/translations.js"></script>
+  <script src="js/offline-store.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

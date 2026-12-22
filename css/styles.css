@@ -1,0 +1,288 @@
+/* ==========================================================================
+   SehatKosh (सेहत कोष) - Custom Styles & Accessibility Enhancements
+   ========================================================================== */
+
+:root {
+  --primary-emerald: #059669;
+  --primary-teal: #0d9488;
+  --primary-navy: #0f172a;
+  --accent-amber: #f59e0b;
+  --accent-rose: #e11d48;
+}
+
+/* Accessibility & Typography */
+body {
+  font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.devanagari-font {
+  font-family: 'Noto Sans Devanagari', 'Mukta', sans-serif;
+}
+
+/* Accessible focus ring for keyboard navigation */
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 3px solid #059669;
+  outline-offset: 3px;
+}
+
+/* Pulse animation for key CTAs */
+@keyframes heartPulse {
+  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(5, 150, 105, 0.4); }
+  50% { transform: scale(1.03); box-shadow: 0 0 0 14px rgba(5, 150, 105, 0); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(5, 150, 105, 0); }
+}
+
+.pulse-cta {
+  animation: heartPulse 2.5s infinite;
+}
+
+/* Radar scan animation for Zakham Scan AI & Report Scan AI */
+@keyframes scanLaser {
+  0% { top: 0%; opacity: 0.9; }
+  50% { top: 96%; opacity: 0.9; }
+  100% { top: 0%; opacity: 0.9; }
+}
+
+.scanner-laser {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, transparent, #22c55e, #10b981, #22c55e, transparent);
+  box-shadow: 0 0 18px 4px rgba(34, 197, 94, 0.8);
+  animation: scanLaser 2s ease-in-out infinite;
+}
+
+.report-scanner-laser {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, transparent, #3b82f6, #60a5fa, #3b82f6, transparent);
+  box-shadow: 0 0 18px 4px rgba(59, 130, 246, 0.8);
+  animation: scanLaser 2.2s ease-in-out infinite;
+}
+
+/* Fingerprint Scanning Pulse */
+@keyframes fingerprintScan {
+  0% { transform: scale(1); opacity: 0.8; filter: drop-shadow(0 0 2px #059669); }
+  50% { transform: scale(1.08); opacity: 1; filter: drop-shadow(0 0 12px #10b981); }
+  100% { transform: scale(1); opacity: 0.8; filter: drop-shadow(0 0 2px #059669); }
+}
+
+.fingerprint-anim {
+  animation: fingerprintScan 1.6s ease-in-out infinite;
+}
+
+/* Audio wave animation when speaking */
+@keyframes soundWave {
+  0%, 100% { height: 6px; }
+  50% { height: 28px; }
+}
+
+.sound-bar {
+  width: 4px;
+  background-color: #059669;
+  border-radius: 9999px;
+  display: inline-block;
+  animation: soundWave 1.2s ease-in-out infinite;
+}
+
+.sound-bar:nth-child(2) { animation-delay: 0.2s; }
+.sound-bar:nth-child(3) { animation-delay: 0.4s; }
+.sound-bar:nth-child(4) { animation-delay: 0.1s; }
+.sound-bar:nth-child(5) { animation-delay: 0.3s; }
+
+/* Doctor video pulse indicator */
+@keyframes liveDot {
+  0% { opacity: 1; }
+  50% { opacity: 0.3; }
+  100% { opacity: 1; }
+}
+
+.live-indicator {
+  animation: liveDot 1.5s infinite;
+}
+
+/* Big touch friendly cards */
+.touch-card {
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.touch-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 32px -8px rgba(13, 148, 136, 0.18);
+}
+.touch-card:active {
+  transform: scale(0.98);
+}
+
+/* High contrast & large text mode */
+body.large-text-mode {
+  font-size: 1.15rem;
+}
+body.large-text-mode h1 {
+  font-size: 2.75rem !important;
+}
+body.large-text-mode h2 {
+  font-size: 2.2rem !important;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+  background: #94a3b8;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #64748b;
+}
+
+/* Tooltip badge for speech */
+.listen-chip {
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.listen-chip:hover {
+  background-color: #ecfdf5;
+  color: #047857;
+  transform: scale(1.05);
+}
+
+/* IVR Keypad Buttons */
+.keypad-btn {
+  transition: all 0.15s ease;
+  user-select: none;
+}
+.keypad-btn:active {
+  transform: scale(0.92);
+  background-color: #047857 !important;
+  color: white !important;
+}
+
+/* GPS Radar Ripple Animation for Mobile Medical Van */
+@keyframes radarRipple {
+  0% { transform: scale(0.8); opacity: 1; }
+  100% { transform: scale(2.8); opacity: 0; }
+}
+
+.radar-ping {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(239, 68, 68, 0.5);
+  animation: radarRipple 1.8s ease-out infinite;
+}
+
+/* ABHA Card Official Style */
+.abha-card-gradient {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #064e3b 100%);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+/* OCR Highlight Box for Medical Report Scan */
+.ocr-box {
+  position: absolute;
+  border: 2px dashed #3b82f6;
+  background-color: rgba(59, 130, 246, 0.15);
+  border-radius: 4px;
+  animation: fadeIn 0.4s ease-in-out;
+}
+
+/* 6-Digit OTP Inputs */
+.otp-box {
+  width: 48px;
+  height: 54px;
+  text-align: center;
+  font-family: monospace;
+  font-size: 1.5rem;
+  font-weight: 700;
+  border: 2px solid #cbd5e1;
+  border-radius: 0.75rem;
+  background-color: #f8fafc;
+  color: #0f172a;
+  outline: none;
+  transition: all 0.2s ease;
+}
+.otp-box:focus {
+  border-color: #059669;
+  background-color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.2);
+  transform: translateY(-2px);
+}
+.otp-box-blue:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+/* Shake Animation for Invalid OTP */
+@keyframes shakeInput {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-8px); }
+  40%, 80% { transform: translateX(8px); }
+}
+.shake {
+  animation: shakeInput 0.4s ease-in-out;
+}
+
+/* Drag and Drop Zone active highlights */
+.drag-active {
+  border-color: #10b981 !important;
+  background-color: rgba(16, 185, 129, 0.1) !important;
+  transform: scale(1.01);
+}
+.drag-active-blue {
+  border-color: #3b82f6 !important;
+  background-color: rgba(59, 130, 246, 0.1) !important;
+  transform: scale(1.01);
+}
+
+/* Language Selection Grid Item */
+.lang-chip {
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+}
+.lang-chip:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px -4px rgba(5, 150, 105, 0.15);
+  border-color: #059669;
+}
+.lang-chip.active {
+  border-color: #059669;
+  background-color: #ecfdf5;
+  box-shadow: 0 0 0 2px #059669;
+}
+
+/* Hospital Directory Cards */
+.hospital-card {
+  transition: all 0.2s ease;
+}
+.hospital-card:hover {
+  border-color: #6366f1;
+  box-shadow: 0 10px 25px -5px rgba(99, 102, 241, 0.12);
+  transform: translateY(-2px);
+}
+
+/* ASHA Admin Portal Badges & Custom Scroll */
+.risk-badge-high {
+  background-color: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #f87171;
+}
+.risk-badge-medium {
+  background-color: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fcd34d;
+}
+.risk-badge-low {
+  background-color: #d1fae5;
+  color: #065f46;
+  border: 1px solid #6ee7b7;
+}
+
